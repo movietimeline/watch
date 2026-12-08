@@ -1,0 +1,31 @@
+
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Filmspelet</title>
+</head>
+<body style="background:#000;color:white">
+
+<script>
+const path = window.location.pathname;
+
+// Läs ut kort-ID från /c/KORT-ID
+const match = path.match(/\/c\/([^/]+)\/?$/);
+
+if (match) {
+  const cardId = encodeURIComponent(match[1]);
+
+  // Skicka vidare till huvudsidan
+  window.location.replace(
+    "/filmspelet/?card=" + cardId
+  );
+} else {
+  window.location.replace("/filmspelet/");
+}
+</script>
+
+</body>
+</html>

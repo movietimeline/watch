@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <meta name="theme-color" content="#000000">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+  <title>Filmspelet</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+
+<body>
+
+  <main id="homeScreen" class="screen active">
+    <h1>FILMSPELET</h1>
+    <p>Skanna ett kort och spela trailern</p>
+    <button id="scanButton">◉ SKANNA KORT</button>
+  </main>
+
+  <main id="scannerScreen" class="screen">
+    <h2>Skanna filmkort</h2>
+    <p>Rikta kameran mot QR-koden</p>
+    <div id="reader"></div>
+    <p id="scannerStatus"></p>
+    <button class="secondary" id="homeButton">Tillbaka</button>
+  </main>
+
+  <main id="playerScreen" class="screen">
+    <div class="video-wrapper" id="videoWrapper">
+      <div id="videoFrame"></div>
+
+      <div class="video-cover" id="videoCover">
+        <p id="videoMessage">Redo att spela</p>
+        <button id="videoButton">▶ SPELA TRAILER</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

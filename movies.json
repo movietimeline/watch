@@ -1,0 +1,19 @@
+
+{
+  "cards": [
+    {
+      "id": "a8Kp92Lm",
+      "youtubeId": "5wUzpKCAD6k",
+      "start": 80,
+      "end": 90,
+      "active": true
+    },
+    {
+      "id": "b7Jm43Qx",
+      "youtubeId": "ANOTHER_VIDEO_ID",
+      "start": 60,
+      "end": 75,
+      "active": true
+    }
+  ]
+}
