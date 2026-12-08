@@ -105,3 +105,27 @@ button {
 .video-cover.hidden {
   display: none;
 }
+#videoFrame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  overflow: hidden;
+}
+
+#videoFrame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+#videoCover {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: #000;
+}
+
+#videoCover.hidden {
+  display: none;
+}
