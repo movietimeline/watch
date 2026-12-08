@@ -1,5 +1,5 @@
 
-const CACHE = "filmspelet-v1";
+const CACHE = "filmspelet-v2";
 
 self.addEventListener("install", event => {
   event.waitUntil(
