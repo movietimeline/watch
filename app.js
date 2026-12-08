@@ -1,30 +1,24 @@
 
 "use strict";
 
-// =====================================
-// FILMSPELET – APP.JS
-// =====================================
-
 const MAX_PLAYS = 2;
 
 let cards = [];
 let currentMovie = null;
 let scanner = null;
-let ytPlayer = null;
 let plays = 0;
-let playerReady = false;
-let playerTimeout = null;
+let playerTimer = null;
 
 const $ = id => document.getElementById(id);
 
 
 // =====================================
-// SKÄRMHANTERING
+// SKÄRMAR
 // =====================================
 
 function showScreen(id) {
-  document.querySelectorAll(".screen").forEach(screen => {
-    screen.classList.remove("active");
+  document.querySelectorAll(".screen").forEach(s => {
+    s.classList.remove("active");
   });
 
   $(id).classList.add("active");
@@ -32,39 +26,27 @@ function showScreen(id) {
 
 
 // =====================================
-// LADDA FILMKORT FRÅN JSON
+// LADDA JSON
 // =====================================
 
 async function loadCards() {
 
-  const url = new URL("./movies.json", location.href);
-
-  url.searchParams.set("_", Date.now());
-
-  const response = await fetch(url, {
+  const response = await fetch("./movies.json?t=" + Date.now(), {
     cache: "no-store"
   });
 
   if (!response.ok) {
-    throw new Error(
-      "Kunde inte läsa movies.json: " + response.status
-    );
+    throw new Error("JSON kunde inte laddas");
   }
 
   const data = await response.json();
 
-  if (!Array.isArray(data.cards)) {
-    throw new Error("Felaktigt format i movies.json");
-  }
-
   cards = data.cards;
-
-  console.log("Filmkort laddade:", cards.length);
 }
 
 
 // =====================================
-// STARTA APPEN
+// START
 // =====================================
 
 async function initializeApp() {
@@ -77,20 +59,18 @@ async function initializeApp() {
     const cardId = params.get("card");
 
     if (cardId) {
-      await selectCard(cardId);
+      selectCard(cardId);
     } else {
       showScreen("homeScreen");
     }
 
   } catch (error) {
 
-    console.error("Initieringsfel:", error);
+    console.error(error);
 
     showScreen("homeScreen");
 
-    alert(
-      "Kunde inte ladda filmkorten. Kontrollera internetanslutningen."
-    );
+    alert("Kunde inte ladda filmkorten.");
 
   }
 
@@ -98,36 +78,29 @@ async function initializeApp() {
 
 
 // =====================================
-// HITTA FILMKORT
+// VÄLJ KORT
 // =====================================
 
-async function selectCard(id) {
-
-  const cleanId = String(id).trim();
-
-  console.log("Söker efter kort:", cleanId);
+function selectCard(id) {
 
   currentMovie = cards.find(card =>
-    String(card.id).trim() === cleanId &&
+    String(card.id).trim() === String(id).trim() &&
     card.active !== false
   );
 
-  showScreen("playerScreen");
-
   plays = 0;
+
+  showScreen("playerScreen");
 
   $("videoCover").classList.remove("hidden");
 
   if (!currentMovie) {
 
-    $("videoMessage").textContent =
-      "Kortet kunde inte hittas";
+    $("videoMessage").textContent = "Kortet kunde inte hittas";
 
     $("videoButton").textContent = "SKANNA IGEN";
     $("videoButton").style.display = "block";
     $("videoButton").onclick = returnToScanner;
-
-    console.error("Kort saknas:", cleanId);
 
     return;
   }
@@ -142,252 +115,90 @@ async function selectCard(id) {
 
 
 // =====================================
-// LADDA YOUTUBE API
-// =====================================
-
-let youtubeApiPromise = null;
-
-function loadYouTubeAPI() {
-
-  if (window.YT && window.YT.Player) {
-    return Promise.resolve();
-  }
-
-  if (youtubeApiPromise) {
-    return youtubeApiPromise;
-  }
-
-  youtubeApiPromise = new Promise((resolve, reject) => {
-
-    const timeout = setTimeout(() => {
-      youtubeApiPromise = null;
-      reject(new Error("YouTube API tog för lång tid"));
-    }, 20000);
-
-    const previousCallback =
-      window.onYouTubeIframeAPIReady;
-
-    window.onYouTubeIframeAPIReady = () => {
-
-      clearTimeout(timeout);
-
-      if (previousCallback) {
-        previousCallback();
-      }
-
-      resolve();
-
-    };
-
-    let script = document.querySelector(
-      'script[src="https://www.youtube.com/iframe_api"]'
-    );
-
-    if (!script) {
-
-      script = document.createElement("script");
-
-      script.src = "https://www.youtube.com/iframe_api";
-
-      script.onerror = () => {
-
-        clearTimeout(timeout);
-        youtubeApiPromise = null;
-
-        reject(new Error("YouTube API kunde inte laddas"));
-
-      };
-
-      document.head.appendChild(script);
-
-    }
-
-  });
-
-  return youtubeApiPromise;
-
-}
-
-
-// =====================================
 // SPELA TRAILER
 // =====================================
 
-async function playTrailer() {
+function playTrailer() {
 
   if (!currentMovie || plays >= MAX_PLAYS) return;
 
-  if (playerTimeout) {
-    clearTimeout(playerTimeout);
-  }
-
   plays++;
 
-  playerReady = false;
+  if (playerTimer) {
+    clearInterval(playerTimer);
+  }
 
-  $("videoCover").classList.remove("hidden");
+  $("videoCover").classList.add("hidden");
+
+  const start = Number(currentMovie.start) || 0;
+  const end = Number(currentMovie.end) || start + 10;
+
+  const videoId = encodeURIComponent(currentMovie.youtubeId);
+
+  const url =
+    "https://www.youtube-nocookie.com/embed/" +
+    videoId +
+    "?autoplay=1" +
+    "&controls=0" +
+    "&rel=0" +
+    "&modestbranding=1" +
+    "&playsinline=1" +
+    "&fs=0" +
+    "&start=" + start +
+    "&enablejsapi=1" +
+    "&origin=" + encodeURIComponent(location.origin);
+
+  $("videoFrame").innerHTML = "";
+
+  const iframe = document.createElement("iframe");
+
+  iframe.src = url;
+  iframe.allow = "autoplay; encrypted-media; picture-in-picture";
+  iframe.referrerPolicy = "strict-origin-when-cross-origin";
+  iframe.title = "Filmtrailer";
+
+  iframe.style.width = "100%";
+  iframe.style.height = "100%";
+  iframe.style.border = "0";
+
+  $("videoFrame").appendChild(iframe);
 
   $("videoMessage").textContent = "Laddar trailer...";
 
-  $("videoButton").style.display = "none";
-
-  try {
-
-    await loadYouTubeAPI();
-
-    if (ytPlayer) {
-
-      ytPlayer.destroy();
-      ytPlayer = null;
-
-    }
-
-    $("videoFrame").innerHTML =
-      '<div id="youtube-player"></div>';
-
-    ytPlayer = new YT.Player("youtube-player", {
-
-      host: "https://www.youtube-nocookie.com",
-
-      width: "100%",
-      height: "100%",
-
-      videoId: currentMovie.youtubeId,
-
-      playerVars: {
-
-        start: Number(currentMovie.start) || 0,
-        end: Number(currentMovie.end) || undefined,
-
-        autoplay: 1,
-        controls: 1,
-        rel: 0,
-        fs: 0,
-        playsinline: 1,
-        enablejsapi: 1
-
-      },
-
-      events: {
-
-        onReady: event => {
-
-          playerReady = true;
-
-          event.target.seekTo(
-            Number(currentMovie.start) || 0,
-            true
-          );
-
-          event.target.playVideo();
-
-          playerTimeout = setTimeout(() => {
-
-            if (
-              ytPlayer &&
-              ytPlayer.getPlayerState() !== YT.PlayerState.PLAYING
-            ) {
-
-              showPlayerError(
-                "Videon kunde inte starta. Tryck för att försöka igen."
-              );
-
-            }
-
-          }, 12000);
-
-        },
-
-        onStateChange: event => {
-
-          if (event.data === YT.PlayerState.PLAYING) {
-
-            clearTimeout(playerTimeout);
-
-            $("videoCover").classList.add("hidden");
-
-          }
-
-          if (event.data === YT.PlayerState.ENDED) {
-
-            showEndScreen();
-
-          }
-
-        },
-
-        onError: event => {
-
-          console.error("YouTube-felkod:", event.data);
-
-          const messages = {
-
-            2: "Ogiltigt video-ID.",
-            5: "HTML5-spelaren kunde inte spela videon.",
-            100: "Videon finns inte eller är privat.",
-            101: "Videon tillåter inte inbäddning.",
-            150: "Videon tillåter inte inbäddning."
-
-          };
-
-          showPlayerError(
-            messages[event.data] ||
-            "Ett okänt YouTube-fel inträffade."
-          );
-
-        }
-
-      }
-
-    });
-
-  } catch (error) {
-
-    console.error("Spelarfel:", error);
-
-    plays--;
-
-    showPlayerError(
-      "Kunde inte ansluta till YouTube. Kontrollera internetanslutningen."
-    );
-
-  }
-
-}
-
-
-// =====================================
-// VISA SPELARFEL
-// =====================================
-
-function showPlayerError(message) {
-
-  if (playerTimeout) {
-    clearTimeout(playerTimeout);
-  }
-
+  // Reservlösning: visa spelaren även om uppspelningen inte startar.
   $("videoCover").classList.remove("hidden");
 
-  $("videoMessage").textContent = message;
-
-  $("videoButton").textContent = "FÖRSÖK IGEN";
-
+  $("videoButton").textContent = "ÖPPNA SPELAREN";
   $("videoButton").style.display = "block";
-
   $("videoButton").onclick = () => {
-
-    playTrailer();
-
+    $("videoCover").classList.add("hidden");
   };
+
+  // Visa videospelaren efter kort laddning.
+  setTimeout(() => {
+    $("videoCover").classList.add("hidden");
+  }, 1800);
+
+  // Begränsa uppspelningstiden.
+  playerTimer = setTimeout(() => {
+    showEndScreen();
+  }, (end - start) * 1000 + 1500);
 
 }
 
 
 // =====================================
-// SLUTSKÄRM OCH REPRIS
+// SLUTSKÄRM
 // =====================================
 
 function showEndScreen() {
+
+  if (playerTimer) {
+    clearInterval(playerTimer);
+    clearTimeout(playerTimer);
+  }
+
+  $("videoFrame").innerHTML = "";
 
   $("videoCover").classList.remove("hidden");
 
@@ -398,13 +209,11 @@ function showEndScreen() {
   if (plays < MAX_PLAYS) {
 
     $("videoButton").textContent = "↻ SPELA REPRIS";
-
     $("videoButton").onclick = playTrailer;
 
   } else {
 
     $("videoButton").textContent = "SKANNA NÄSTA KORT";
-
     $("videoButton").onclick = returnToScanner;
 
   }
@@ -422,10 +231,8 @@ function extractCardId(value) {
 
     const url = new URL(value);
 
-    return (
-      url.searchParams.get("card") ||
-      url.pathname.split("/").filter(Boolean).pop()
-    );
+    return url.searchParams.get("card") ||
+      url.pathname.split("/").filter(Boolean).pop();
 
   } catch {
 
@@ -445,10 +252,8 @@ async function openScanner() {
   try {
 
     if (scanner) {
-
       await scanner.stop();
       scanner = null;
-
     }
 
     $("reader").innerHTML = "";
@@ -456,39 +261,27 @@ async function openScanner() {
     scanner = new Html5Qrcode("reader");
 
     await scanner.start(
-
       { facingMode: "environment" },
-
-      {
-        fps: 10,
-        qrbox: {
-          width: 230,
-          height: 230
-        }
-      },
+      { fps: 10, qrbox: 230 },
 
       async decodedText => {
 
         await scanner.stop();
-
         scanner = null;
 
-        const cardId = extractCardId(decodedText);
-
-        await selectCard(cardId);
+        selectCard(extractCardId(decodedText));
 
       }
-
     );
 
     $("scannerStatus").textContent = "Kameran är redo";
 
   } catch (error) {
 
-    console.error("Kamerafel:", error);
+    console.error(error);
 
     $("scannerStatus").textContent =
-      "Kunde inte starta kameran. Kontrollera kamerabehörigheten.";
+      "Kunde inte starta kameran.";
 
   }
 
@@ -501,18 +294,10 @@ async function openScanner() {
 
 async function returnToScanner() {
 
-  if (playerTimeout) {
-    clearTimeout(playerTimeout);
+  if (playerTimer) {
+    clearTimeout(playerTimer);
+    clearInterval(playerTimer);
   }
-
-  if (ytPlayer) {
-
-    ytPlayer.destroy();
-    ytPlayer = null;
-
-  }
-
-  playerReady = false;
 
   $("videoFrame").innerHTML = "";
 
@@ -528,42 +313,34 @@ async function returnToScanner() {
 // KNAPPAR
 // =====================================
 
-$("scanButton").addEventListener(
-  "click",
-  openScanner
-);
+$("scanButton").addEventListener("click", openScanner);
 
-$("homeButton").addEventListener(
-  "click",
-  async () => {
+$("homeButton").addEventListener("click", async () => {
 
-    if (scanner) {
-
-      await scanner.stop();
-      scanner = null;
-
-    }
-
-    showScreen("homeScreen");
-
+  if (scanner) {
+    await scanner.stop();
+    scanner = null;
   }
-);
+
+  showScreen("homeScreen");
+
+});
 
 
 // =====================================
-// SERVICE WORKER
+// PWA
 // =====================================
 
 if ("serviceWorker" in navigator) {
 
   navigator.serviceWorker.register("./sw.js")
-    .catch(error => console.error("PWA-fel:", error));
+    .catch(console.error);
 
 }
 
 
 // =====================================
-// START
+// STARTA
 // =====================================
 
 initializeApp();
