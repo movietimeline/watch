@@ -1,0 +1,5245 @@
+Log in
+Sign up for free
+
+    Absolut! Jag kan skapa en enkel hemsida där ett YouTube-klipp är inbäddat utan att visa:
+
+        Videotiteln.
+
+        YouTube-thumbnailen.
+
+        Rekommenderade videor, så långt YouTubes inbäddningsinställningar tillåter.
+
+    Jag behöver bara YouTube-länken till klippet.
+
+    Bildgenerering och bildredigering kräver inloggning. När du är inloggad kan jag även hjälpa dig skapa en passande design till hemsidan.
+
+    Här är en enkel hemsida med videon inbäddad, utan titel och utan synlig thumbnail. Videon visas direkt i en svart spelare.
+
+
+    <!DOCTYPE html>
+    <html lang="sv">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Min hemsida</title>
+      <style>
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+        }
+
+        body {
+          background: #000;
+          min-height: 100vh;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+        }
+
+        .video-container {
+          width: 100%;
+          max-width: 1000px;
+          aspect-ratio: 16 / 9;
+          background: #000;
+        }
+
+        iframe {
+          width: 100%;
+          height: 100%;
+          border: none;
+        }
+      </style>
+    </head>
+    <body>
+
+      <div class="video-container">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/5wUzpKCAD6k?controls=1&modestbranding=1&rel=0"
+          title="Videospelare"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+    </body>
+    </html>
+
+    Copied
+
+    Resultat:
+
+        Svart bakgrund.
+
+        Ingen synlig videotitel på hemsidan.
+
+        Ingen separat thumbnail.
+
+        Videospelaren visas direkt.
+
+    Observera att YouTube kan visa sin egen startbild innan uppspelning och viss information i spelaren. Det går inte att garantera att all YouTube-branding försvinner.
+
+    Vi använder youtube-nocookie.com och ändrar inbäddningen så att den inte visar YouTubes vanliga förhandsvisning i förväg.
+
+    En viktig begränsning: YouTube tillåter inte att man helt garanterat tar bort videotiteln och thumbnailen från den officiella spelaren. Men vi kan försöka minimera dem.
+
+    Byt ut din iframe mot denna:
+
+
+    <div class="video-container">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/5wUzpKCAD6k?controls=1&rel=0&modestbranding=1&iv_load_policy=3"
+        title="Video"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <style>
+    .video-container {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+    }
+
+    .video-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    </style>
+
+    Copied
+
+    Obs: youtube-nocookie.com används nu. YouTube kan fortfarande visa titel och miniatyrbild i sin egen spelare. För att få full kontroll över utseendet krävs en annan videohostinglösning.
+
+    Jo! Det går absolut att testa med overflow: hidden och förstora själva iframe-elementet så att YouTubes titel och övre del av spelaren hamnar utanför den synliga ytan.
+
+    Testa den här lösningen:
+
+
+    <!DOCTYPE html>
+    <html lang="sv">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #000;
+    }
+
+    .video-wrapper {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      position: relative;
+      background: #000;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      width: 100%;
+      height: calc(100% + 120px);
+      top: -60px;
+      left: 0;
+      border: 0;
+    }
+    </style>
+    </head>
+
+    <body>
+
+    <div class="video-wrapper">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/5wUzpKCAD6k?controls=1&rel=0&modestbranding=1"
+        allowfullscreen
+        allow="autoplay; encrypted-media; picture-in-picture">
+      </iframe>
+    </div>
+
+    </body>
+    </html>
+
+    Copied
+    Justera beskärningen
+
+        top: -60px flyttar upp videospelaren.
+
+        height: calc(100% + 120px) förstorar den.
+
+        overflow: hidden döljer det som hamnar utanför.
+
+    Tips: Om titeln fortfarande syns kan du testa top: -90px och öka höjden till calc(100% + 180px).
+
+    Detta kan dölja delar av YouTubes gränssnitt, men tänk på att beskärningen även kan påverka videobilden och kontrollerna.
+
+    Absolut! Här är den uppdaterade versionen med:
+
+        Beskärning upptill med overflow: hidden.
+
+        YouTube-nocookie.
+
+        Ingen fullscreen-knapp genom att ta bort allowfullscreen.
+
+        Ingen möjlighet att begära fullscreen via iframe-behörigheter.
+
+        Svart bakgrund.
+
+
+    <!DOCTYPE html>
+    <html lang="sv">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Video</title>
+
+    <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #000;
+    }
+
+    .video-wrapper {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      width: 100%;
+      height: calc(100% + 180px);
+      top: -90px;
+      left: 0;
+      border: 0;
+    }
+    </style>
+    </head>
+
+    <body>
+
+    <div class="video-wrapper">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/5wUzpKCAD6k?controls=1&rel=0&modestbranding=1&iv_load_policy=3"
+        title="Video"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        referrerpolicy="strict-origin-when-cross-origin">
+      </iframe>
+    </div>
+
+    </body>
+    </html>
+
+    Copied
+
+    Viktigt: Fullscreen är borttaget från spelarens tillåtna funktioner. Beskärningen är satt till 90 pixlar upptill. Om videobilden kapas för mycket kan vi finjustera värdet.
+
+    Ja! Om du menar att videon endast ska spela från 80 till 90 sekunder (1:20–1:30), kan vi använda YouTubes parametrar start och end.
+
+    Byt iframe till:
+
+
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/5wUzpKCAD6k?start=80&end=90&controls=1&rel=0&modestbranding=1&iv_load_policy=3"
+      title="Video"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      referrerpolicy="strict-origin-when-cross-origin">
+    </iframe>
+
+    Det innebär:
+
+        Startar vid 1:20.
+
+        Slutar vid 1:30.
+
+        Behåller nocookie.
+
+        Ingen fullscreen-behörighet.
+
+    Obs: YouTubes end-parameter är inte en helt exakt klippningsgaranti, men anger när uppspelningen ska avslutas.
+
+    Ja! Vi kan lägga ett svart lager ovanpå videospelaren som täcker thumbnailen innan videon startar.
+
+    Det enklaste är att använda en overlay som försvinner när användaren klickar på den.
+
+
+    <div class="video-wrapper">
+      <iframe
+        id="youtube"
+        src="https://www.youtube-nocookie.com/embed/5wUzpKCAD6k?start=80&end=90&controls=1&rel=0&modestbranding=1&iv_load_policy=3"
+        allow="autoplay; encrypted-media; picture-in-picture">
+      </iframe>
+
+      <div class="video-cover" id="cover" onclick="startVideo()">
+        <span>▶</span>
+      </div>
+    </div>
+
+    <style>
+    .video-wrapper {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+      background: black;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      width: 100%;
+      height: calc(100% + 180px);
+      top: -90px;
+      left: 0;
+      border: 0;
+    }
+
+    .video-cover {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .video-cover span {
+      color: white;
+      font-size: 40px;
+    }
+
+    .video-cover.hidden {
+      display: none;
+    }
+    </style>
+
+    <script>
+    function startVideo() {
+      const iframe = document.getElementById("youtube");
+      const cover = document.getElementById("cover");
+
+      iframe.src += "&autoplay=1";
+      cover.classList.add("hidden");
+    }
+    </script>
+
+    Copied
+
+    Nu visas en helt svart yta istället för YouTubes thumbnail. När besökaren klickar startar videon vid 1:20.
+
+    Observera att YouTube fortfarande kan visa egna överlägg när uppspelningen börjar.
+
+    Då är det YouTube som hinner ladda sin thumbnail innan vår svarta overlay täcker den, eller som visar den inne i iframe innan uppspelningen börjar.
+
+    Vi kan lösa det bättre genom att inte ladda YouTube-iframe förrän besökaren klickar på den svarta ytan. Då finns det ingen YouTube-thumbnail att visa innan klicket.
+
+    Testa att ersätta din tidigare kod med denna:
+
+
+    <!DOCTYPE html>
+    <html lang="sv">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: black;
+    }
+
+    .video-wrapper {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+      background: black;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      width: 100%;
+      height: calc(100% + 180px);
+      top: -90px;
+      left: 0;
+      border: 0;
+    }
+
+    .video-cover {
+      position: absolute;
+      inset: 0;
+      background: black;
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .video-cover button {
+      background: transparent;
+      border: 0;
+      color: white;
+      font-size: 42px;
+      cursor: pointer;
+    }
+    </style>
+    </head>
+
+    <body>
+
+    <div class="video-wrapper" id="player">
+      <div class="video-cover" id="cover">
+        <button aria-label="Spela video">▶</button>
+      </div>
+    </div>
+
+    <script>
+    document.getElementById("cover").addEventListener("click", function() {
+      const player = document.getElementById("player");
+
+      const iframe = document.createElement("iframe");
+
+      iframe.src =
+        "https://www.youtube-nocookie.com/embed/5wUzpKCAD6k?start=80&end=90&autoplay=1&controls=1&rel=0&modestbranding=1";
+
+      iframe.allow = "autoplay; encrypted-media; picture-in-picture";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+
+      player.replaceChildren(iframe);
+    });
+    </script>
+
+    </body>
+    </html>
+
+    Copied
+
+    Skillnaden nu:
+
+        Ingen YouTube-iframe laddas från början.
+
+        Ingen YouTube-thumbnail kan visas vid sidladdningen.
+
+        Endast en svart ruta med en play-symbol visas.
+
+        YouTube laddas först efter klick.
+
+        Videon börjar vid 1:20 och ska sluta vid 1:30.
+
+        Fullscreen är fortfarande blockerat.
+
+    Detta är betydligt mer tillförlitligt än att försöka täcka YouTubes thumbnail efter att den redan har laddats.
+
+    Då löser vi även slutbilden! Vi kan lägga tillbaka en svart overlay när videon har spelat klart, så att YouTubes rekommendationer och slutskärm inte syns.
+
+    Det bästa är att använda YouTubes IFrame Player API för att känna av när videon är färdig.
+
+    Byt ut din tidigare kod mot denna:
+
+
+    <!DOCTYPE html>
+    <html lang="sv">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #000;
+    }
+
+    .video-wrapper {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      width: 100%;
+      height: calc(100% + 180px);
+      top: -90px;
+      left: 0;
+      border: 0;
+    }
+
+    .video-cover {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .video-cover button {
+      background: transparent;
+      border: 0;
+      color: white;
+      font-size: 42px;
+      cursor: pointer;
+    }
+    </style>
+    </head>
+
+    <body>
+
+    <div class="video-wrapper" id="player">
+      <div class="video-cover" id="cover">
+        <button aria-label="Spela video">▶</button>
+      </div>
+    </div>
+
+    <script>
+    let ytPlayer;
+    let started = false;
+
+    function loadYouTubeAPI() {
+      const tag = document.createElement('script');
+      tag.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(tag);
+    }
+
+    function onYouTubeIframeAPIReady() {}
+
+    document.getElementById("cover").addEventListener("click", function() {
+      if (started) return;
+      started = true;
+
+      const player = document.getElementById("player");
+      player.innerHTML = '<div id="youtube-player"></div>';
+
+      ytPlayer = new YT.Player('youtube-player', {
+        width: '100%',
+        height: '100%',
+        videoId: '5wUzpKCAD6k',
+        playerVars: {
+          start: 80,
+          end: 90,
+          autoplay: 1,
+          controls: 1,
+          rel: 0,
+          modestbranding: 1,
+          fs: 0
+        },
+        events: {
+          onReady: function(event) {
+            event.target.playVideo();
+          },
+          onStateChange: function(event) {
+            if (event.data === YT.PlayerState.ENDED) {
+              player.innerHTML = `
+                <div class="video-cover"></div>
+              `;
+            }
+          }
+        }
+      });
+    });
+
+    loadYouTubeAPI();
+    </script>
+
+    </body>
+    </html>
+
+    Copied
+
+    Nu får du:
+
+        Svart ruta innan uppspelning.
+
+        Uppspelning från 1:20 till 1:30.
+
+        Ingen fullscreen-knapp.
+
+        Svart ruta direkt efter avslutad uppspelning.
+
+        Ingen synlig slutskärm eller rekommenderade videor efteråt.
+
+    YouTube kan fortfarande visa vissa egna överlägg under själva uppspelningen.
+
+    Absolut! Vi gör så att användaren kan spela upp videon exakt en gång från 1:20 till 1:30.
+
+    Efter avslutad uppspelning:
+
+        Videon ersätts av en svart ruta.
+
+        Play-knappen försvinner.
+
+        Det går inte att starta om videon.
+
+        Fullscreen är fortfarande blockerat.
+
+    Här är den kompletta uppdaterade koden:
+
+
+    <!DOCTYPE html>
+    <html lang="sv">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #000;
+    }
+
+    .video-wrapper {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .video-cover {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .video-cover button {
+      background: transparent;
+      border: 0;
+      color: white;
+      font-size: 42px;
+      cursor: pointer;
+    }
+
+    .video-cover button:disabled {
+      display: none;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      width: 100%;
+      height: calc(100% + 180px);
+      top: -90px;
+      left: 0;
+      border: 0;
+    }
+    </style>
+    </head>
+
+    <body>
+
+    <div class="video-wrapper" id="player">
+      <div class="video-cover" id="cover">
+        <button id="playButton" aria-label="Spela video">▶</button>
+      </div>
+    </div>
+
+    <script>
+    let ytPlayer;
+    let started = false;
+    let finished = false;
+
+    function onYouTubeIframeAPIReady() {}
+
+    document.getElementById("playButton")
+    .addEventListener("click", function() {
+
+      if (started || finished) return;
+
+      started = true;
+
+      const player = document.getElementById("player");
+
+      player.innerHTML = '<div id="youtube-player"></div>';
+
+      ytPlayer = new YT.Player('youtube-player', {
+        width: '100%',
+        height: '100%',
+        videoId: '5wUzpKCAD6k',
+
+        playerVars: {
+          start: 80,
+          end: 90,
+          autoplay: 1,
+          controls: 1,
+          rel: 0,
+          modestbranding: 1,
+          fs: 0
+        },
+
+        events: {
+          onReady: function(event) {
+            event.target.playVideo();
+          },
+
+          onStateChange: function(event) {
+            if (event.data === YT.PlayerState.ENDED) {
+              finished = true;
+
+              player.innerHTML = `
+                <div class="video-cover"></div>
+              `;
+            }
+          }
+        }
+      });
+    });
+
+    // Ladda YouTube API
+    const tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+    </script>
+
+    </body>
+    </html>
+
+    Copied
+    En uppspelning per sidladdning
+
+    Observera att begränsningen gäller per sidladdning. Om användaren laddar om sidan kan videon spelas igen.
+
+    Absolut! Vi lägger till stöd för två uppspelningar totalt per sidladdning.
+
+    Funktionen blir:
+
+        Första klicket startar videon från 1:20.
+
+        Efter 1:30 visas en svart ruta med knappen ↻ Spela repris.
+
+        Klick på repris spelar upp samma klipp en gång till.
+
+        Efter andra uppspelningen visas en helt svart ruta utan play-knapp.
+
+        Sidladdning återställer möjligheten till två uppspelningar.
+
+    Här är hela koden:
+
+
+    <!DOCTYPE html>
+    <html lang="sv">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #000;
+    }
+
+    .video-wrapper {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      width: 100%;
+      height: calc(100% + 180px);
+      top: -90px;
+      left: 0;
+      border: 0;
+    }
+
+    .video-cover {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 5;
+    }
+
+    .video-cover button {
+      background: transparent;
+      border: 0;
+      color: white;
+      font-size: 22px;
+      cursor: pointer;
+      padding: 15px 25px;
+    }
+
+    .video-cover button:hover {
+      opacity: 0.7;
+    }
+
+    </style>
+    </head>
+
+    <body>
+
+    <div class="video-wrapper" id="player">
+      <div class="video-cover" id="cover">
+        <button id="playButton">▶ Spela video</button>
+      </div>
+    </div>
+
+    <script>
+    let ytPlayer;
+    let plays = 0;
+    const maxPlays = 2;
+
+    function loadVideo() {
+      plays++;
+
+      const player = document.getElementById("player");
+      player.innerHTML = '<div id="youtube-player"></div>';
+
+      ytPlayer = new YT.Player('youtube-player', {
+        width: '100%',
+        height: '100%',
+        videoId: '5wUzpKCAD6k',
+
+        playerVars: {
+          start: 80,
+          end: 90,
+          autoplay: 1,
+          controls: 1,
+          rel: 0,
+          modestbranding: 1,
+          fs: 0
+        },
+
+        events: {
+          onReady: function(event) {
+            event.target.seekTo(80, true);
+            event.target.playVideo();
+          },
+
+          onStateChange: function(event) {
+            if (event.data === YT.PlayerState.ENDED) {
+              showEndScreen();
+            }
+          }
+        }
+      });
+    }
+
+    function showEndScreen() {
+      const player = document.getElementById("player");
+
+      if (plays < maxPlays) {
+        player.innerHTML = `
+          <div class="video-cover">
+            <button id="replayButton">↻ Spela repris</button>
+          </div>
+        `;
+
+        document.getElementById("replayButton")
+          .addEventListener("click", loadVideo);
+
+      } else {
+        player.innerHTML = `
+          <div class="video-cover"></div>
+        `;
+      }
+    }
+
+    document.getElementById("playButton")
+      .addEventListener("click", loadVideo);
+
+    // YouTube API
+    const tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+    </script>
+
+    </body>
+    </html>
+
+    Copied
+    2 uppspelningar per sidladdning
+
+    Nu får användaren en enda repris och därefter försvinner möjligheten att spela igen tills sidan laddas om.
+
+    Nej, i den senaste koden råkade jag använda youtube.com-API:et utan att ange nocookie.
+
+    Vi kan behålla hela funktionen med två uppspelningar och ändra till youtube-nocookie.com.
+
+    Byt ut:
+    javascript
+
+    videoId: '5wUzpKCAD6k',
+
+    mot:
+    javascript
+
+    videoId: '5wUzpKCAD6k',
+    host: 'https://www.youtube-nocookie.com',
+
+    I själva YT.Player-konfigurationen ska det alltså se ut så här:
+    javascript
+
+    ytPlayer = new YT.Player('youtube-player', {
+      host: 'https://www.youtube-nocookie.com',
+      width: '100%',
+      height: '100%',
+      videoId: '5wUzpKCAD6k',
+
+    Då behåller du:
+
+        YouTube Privacy Enhanced Mode (youtube-nocookie.com).
+
+        Start vid 1:20 och slut vid 1:30.
+
+        Två uppspelningar per sidladdning.
+
+        Svart slutskärm.
+
+        Blockerad fullscreen.
+
+    Här är hela den uppdaterade koden med youtube-nocookie.com och alla funktioner vi lagt till.
+
+    Funktioner:
+
+        Svart thumbnail/startsida med play-knapp.
+
+        Videon startar vid 1:20 och slutar vid 1:30.
+
+        Möjlighet att spela videon två gånger totalt.
+
+        En repris-knapp efter första uppspelningen.
+
+        Svart skärm efter andra uppspelningen.
+
+        Fullscreen avstängt.
+
+        YouTube Privacy Enhanced Mode.
+
+
+    <!DOCTYPE html>
+    <html lang="sv">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Video</title>
+
+    <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #000;
+    }
+
+    .video-wrapper {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      position: relative;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      width: 100%;
+      height: calc(100% + 180px);
+      top: -90px;
+      left: 0;
+      border: 0;
+    }
+
+    .video-cover {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 5;
+    }
+
+    .video-cover button {
+      background: transparent;
+      border: 0;
+      color: white;
+      font-size: 22px;
+      cursor: pointer;
+      padding: 15px 25px;
+    }
+
+    .video-cover button:hover {
+      opacity: 0.7;
+    }
+    </style>
+    </head>
+
+    <body>
+
+    <div class="video-wrapper" id="player">
+
+      <div class="video-cover" id="cover">
+        <button id="playButton">▶ Spela video</button>
+      </div>
+
+    </div>
+
+    <script>
+    let ytPlayer;
+    let plays = 0;
+
+    const maxPlays = 2;
+
+    function loadVideo() {
+
+      if (plays >= maxPlays) return;
+
+      plays++;
+
+      const player = document.getElementById("player");
+
+      player.innerHTML = '<div id="youtube-player"></div>';
+
+      ytPlayer = new YT.Player('youtube-player', {
+
+        host: 'https://www.youtube-nocookie.com',
+
+        width: '100%',
+        height: '100%',
+
+        videoId: '5wUzpKCAD6k',
+
+        playerVars: {
+          start: 80,
+          end: 90,
+          autoplay: 1,
+          controls: 1,
+          rel: 0,
+          modestbranding: 1,
+          fs: 0,
+          iv_load_policy: 3
+        },
+
+        events: {
+
+          onReady: function(event) {
+            event.target.seekTo(80, true);
+            event.target.playVideo();
+          },
+
+          onStateChange: function(event) {
+
+            if (event.data === YT.PlayerState.ENDED) {
+              showEndScreen();
+            }
+
+          }
+
+        }
+
+      });
+
+    }
+
+    function showEndScreen() {
+
+      const player = document.getElementById("player");
+
+      if (plays < maxPlays) {
+
+        player.innerHTML = `
+          <div class="video-cover">
+            <button id="replayButton">
+              ↻ Spela repris
+            </button>
+          </div>
+        `;
+
+        document.getElementById("replayButton")
+          .addEventListener("click", loadVideo);
+
+      } else {
+
+        player.innerHTML = `
+          <div class="video-cover"></div>
+        `;
+
+      }
+
+    }
+
+    // Första uppspelningen
+    document.getElementById("playButton")
+      .addEventListener("click", loadVideo);
+
+
+    // Ladda YouTube API
+    const tag = document.createElement('script');
+
+    tag.src = 'https://www.youtube.com/iframe_api';
+
+    document.head.appendChild(tag);
+
+    </script>
+
+    </body>
+    </html>
+
+    Copied
+
+    En liten teknisk detalj: host är inställt på YouTubes privacy-enhanced-domän. YouTube kan fortfarande visa viss egen information i spelaren, och end=90 är inte en garanterat exakt klippgräns. Fullscreen är avstängt via fs: 0 och genom att inte ge iframe fullscreen-behörighet.
+
+    Ja! Vi kan göra spelaren responsiv och låta den automatiskt expandera så mycket som möjligt utan att överskrida skärmens kanter.
+
+    Jag föreslår att vi använder:
+
+        100vw – tillgänglig skärmbredd.
+
+        100vh – tillgänglig skärmhöjd.
+
+        JavaScript för att räkna ut största möjliga storlek med bibehållet 16:9-format.
+
+        Automatisk anpassning när fönstret ändrar storlek.
+
+    Här är hela koden med alla tidigare funktioner kvar:
+
+
+    <!DOCTYPE html>
+    <html lang="sv">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Video</title>
+
+    <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: min(100vw, 177.7778vh);
+      height: min(100vh, 56.25vw);
+      overflow: hidden;
+      background: #000;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      width: 100%;
+      height: calc(100% + 180px);
+      top: -90px;
+      left: 0;
+      border: 0;
+    }
+
+    .video-cover {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 5;
+    }
+
+    .video-cover button {
+      background: transparent;
+      border: 0;
+      color: white;
+      font-size: 22px;
+      cursor: pointer;
+      padding: 15px 25px;
+    }
+
+    .video-cover button:hover {
+      opacity: 0.7;
+    }
+    </style>
+    </head>
+
+    <body>
+
+    <div class="video-wrapper" id="player">
+
+      <div class="video-cover" id="cover">
+        <button id="playButton">▶ Spela video</button>
+      </div>
+
+    </div>
+
+    <script>
+    let ytPlayer;
+    let plays = 0;
+
+    const maxPlays = 2;
+
+    function loadVideo() {
+
+      if (plays >= maxPlays) return;
+
+      plays++;
+
+      const player = document.getElementById("player");
+
+      player.innerHTML = '<div id="youtube-player"></div>';
+
+      ytPlayer = new YT.Player('youtube-player', {
+
+        host: 'https://www.youtube-nocookie.com',
+
+        width: '100%',
+        height: '100%',
+
+        videoId: '5wUzpKCAD6k',
+
+        playerVars: {
+          start: 80,
+          end: 90,
+          autoplay: 1,
+          controls: 1,
+          rel: 0,
+          modestbranding: 1,
+          fs: 0,
+          iv_load_policy: 3
+        },
+
+        events: {
+
+          onReady: function(event) {
+            event.target.seekTo(80, true);
+            event.target.playVideo();
+          },
+
+          onStateChange: function(event) {
+
+            if (event.data === YT.PlayerState.ENDED) {
+              showEndScreen();
+            }
+
+          }
+
+        }
+
+      });
+
+    }
+
+    function showEndScreen() {
+
+      const player = document.getElementById("player");
+
+      if (plays < maxPlays) {
+
+        player.innerHTML = `
+          <div class="video-cover">
+            <button id="replayButton">
+              ↻ Spela repris
+            </button>
+          </div>
+        `;
+
+        document.getElementById("replayButton")
+          .addEventListener("click", loadVideo);
+
+      } else {
+
+        player.innerHTML = `
+          <div class="video-cover"></div>
+        `;
+
+      }
+
+    }
+
+    document.getElementById("playButton")
+      .addEventListener("click", loadVideo);
+
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+
+    </script>
+
+    </body>
+    </html>
+
+    Copied
+    Resultatet
+    Automatisk maximering
+
+        På mobil fyller videon tillgänglig bredd eller höjd.
+
+        På dator expanderar den tills den når en skärmkant.
+
+        Formatet förblir 16:9.
+
+        Ingen scrollning eller överflödig yta utanför spelaren.
+
+        Alla funktioner med repris och två uppspelningar finns kvar.
+
+    En viktig detalj: spelaren maximeras inom webbläsarfönstret, inte hela skärmen utanför webbläsarens gränser.
+
+    Ja! Det går att förbättra ganska mycket. Problemet är att mobilwebbläsare har adressfält och verktygsfält som tar upp en del av skärmytan.
+
+    Vi kan använda CSS-enheten dvh (dynamic viewport height) i stället för vanlig vh. Den anpassar sig efter den faktiskt tillgängliga skärmhöjden när webbläsarens menyer visas eller döljs.
+    1. Byt ut CSS för body
+    css
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #000;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    2. Byt ut video-wrapper
+    css
+
+    .video-wrapper {
+      position: relative;
+
+      width: min(100vw, 177.7778dvh);
+      height: min(100dvh, 56.25vw);
+
+      overflow: hidden;
+      background: #000;
+    }
+
+    3. Lägg till detta för mobil
+    css
+
+    @media (max-width: 768px) {
+      .video-wrapper {
+        width: min(100vw, 177.7778dvh);
+        height: min(100dvh, 56.25vw);
+      }
+    }
+
+    Vad det ger
+
+        Videon använder den dynamiskt tillgängliga skärmhöjden.
+
+        När adressfältet försvinner kan videon växa.
+
+        När webbläsarens verktygsfält visas anpassas storleken.
+
+        16:9-formatet behålls.
+
+        Ingen del av spelaren hamnar utanför den tillgängliga ytan.
+
+    En extra möjlighet: Om du vill maximera ytan ännu mer kan vi även göra hemsidan som en installerbar PWA (Progressive Web App). Då kan den öppnas utan webbläsarens vanliga adressfält och verktygsfält, vilket ger en mer helskärmsliknande upplevelse.
+
+    Det görs genom att lägga till stöd för PWA (Progressive Web App). Då kan hemsidan installeras på mobilens hemskärm och öppnas som en fristående app, utan vanlig adressrad och webbläsarens verktygsfält.
+
+    Så här gör vi:
+    1. Skapa tre filer
+
+    Din webbplats behöver följande struktur:
+    text
+
+    min-hemsida/
+    ├── index.html
+    ├── manifest.json
+    └── icon.png
+
+    2. Lägg till manifest.json
+    json
+
+
+    {
+      "name": "Videospelare",
+      "short_name": "Video",
+      "start_url": "./",
+      "display": "standalone",
+      "orientation": "any",
+      "background_color": "#000000",
+      "theme_color": "#000000",
+      "icons": [
+        {
+          "src": "icon.png",
+          "sizes": "512x512",
+          "type": "image/png"
+        }
+      ]
+    }
+
+    3. Lägg till detta i index.html
+
+    Placera detta inuti head:
+
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+
+    <meta name="apple-mobile-web-app-capable"
+          content="yes">
+
+    <meta name="apple-mobile-web-app-status-bar-style"
+          content="black">
+
+    4. Installera på mobilen
+    ZEN SUSHI | Middletown | 731 Route 211 E， Ste 107 | ZEN SUSHI, NY
+     
+
+    iPhone
+
+        Öppna hemsidan i Safari.
+
+        Tryck på dela-knappen.
+
+        Välj Lägg till på hemskärmen.
+
+        Öppna hemsidan från den nya ikonen.
+    Fråga: - Hur skapa genväg till Swedroid websida på hemskärmen? | Swedroid forum
+     
+
+    Android
+
+        Öppna hemsidan i Chrome.
+
+        Tryck på menyn med tre prickar.
+
+        Välj Installera app.
+
+        Öppna appen från hemskärmen.
+    5. Viktigt för din videospelare
+
+    Jag rekommenderar att vi behåller:
+
+        Svart bakgrund.
+
+        Automatisk maximering av 16:9-spelaren.
+
+        YouTube Nocookie.
+
+        Två uppspelningar per sidladdning.
+
+        Ingen fullscreen-knapp i YouTube-spelaren.
+
+    PWA-läget ger mer tillgänglig skärmyta, men döljer inte nödvändigtvis alla systemfält på alla mobiler.
+
+    En fråga: Var ska hemsidan användas främst?
+
+        iPhone
+
+        Android
+
+        Både iPhone och Android
+
+    Det påverkar hur vi bäst optimerar helskärmsupplevelsen.
+
+    Perfekt! Då tycker jag att vi bygger hemsidan som en liten spelapp för musikquiz, inspirerad av Hitster, optimerad för både iPhone och Android.
+
+    Jag skulle utforma den så att den fungerar som en enkel digital musikspelare under spelets gång.
+    Så här skulle spelappen fungera
+    MUSIKQUIZ
+    Spelläge
+    Är du redo?
+
+    Tryck för att spela dagens klipp
+    ▶ SPELA KLIPP
+
+    Försök: 0 av 2
+
+    Klipp: 1:20–1:30
+    Funktioner jag rekommenderar
+
+        App-läge: Installerbar på både iPhone och Android.
+
+        Maximerad spelare: Så stor som möjligt utan att klippa videobilden.
+
+        Svart startskärm: Ingen YouTube-thumbnail.
+
+        Två uppspelningar: Ett originalklipp och en repris.
+
+        Automatisk avslutning: Svart skärm efter sista uppspelningen.
+
+        Ingen fullscreen: YouTubes fullscreen-funktion stängs av.
+
+        Enkel användning: Tydlig play-knapp som fungerar bra på mobil.
+    En viktig sak innan vi bygger vidare
+
+    Jag vill veta hur du tänker använda klippen i spelet.
+
+    1. Hur ska nästa låt väljas?
+    En låt per spelomgång (som nu)
+    En lista med många låtar som spelas i ordning
+    Slumpmässig låt från en spellista
+
+    2. Hur ska låtarna läggas till?
+    Jag klistrar in YouTube-länkar manuellt
+    Jag anger en YouTube-spellista
+
+    3. Ska reprisen finnas kvar?
+    Ja, max två uppspelningar
+    Nej, endast en uppspelning
+
+    En sak jag också vill poängtera: eftersom YouTube styr själva videospelaren kan vi inte garantera att alla titlar och överlägg försvinner. Vi kan däremot bygga ett rent och enkelt gränssnitt runt den.
+
+    Aha! Då förstår jag upplägget bättre. Du vill alltså ha en digital spelare till ett fysiskt kortspel som liknar Hitster.
+
+    Spelarna skannar ett fysiskt kort med mobilen och får då fram rätt musikklipp.
+
+    Jag skulle bygga det så här:
+    Spelflödet
+    Hitster The Ultimate Party Board Game for Adults
+     
+
+    1. Skanna kortet
+
+    Mobilkameran läser QR-koden på det fysiska kortet.
+    contour smartphone technology with music sound icon
+     
+
+    2. Klippet öppnas
+
+    En svart skärm med en stor play-knapp visas.
+    Hitster-Erfinder im Gespräch: Wie kam Ihnen die Idee? | STERN.de
+     
+
+    3. Musiken spelas
+
+    Klippet spelas från 1:20 till 1:30, med möjlighet till en repris.
+    Arca | An app that connects Art with Experience :: Behance
+     
+
+    4. Svart slutskärm
+
+    Ingen titel, artist eller låtinformation avslöjas.
+    Jag rekommenderar
+
+        En unik QR-kod per fysiskt kort.
+
+        QR-koden öppnar rätt låt direkt.
+
+        Två uppspelningar per kort och sidladdning.
+
+        Ingen information om artist eller låttitel visas.
+
+        Fungerar på både iPhone och Android.
+
+        Installerbar som PWA för en renare spelupplevelse.
+    En viktig fråga
+
+    Ska QR-koden innehålla:
+
+        En direktlänk till låtens spelsida på din webbplats.
+
+        En kod som identifierar kortet och hämtar rätt låt från en databas.
+
+    Jag rekommenderar alternativ 2 om du ska tillverka många fysiska kort. Då kan du ändra videolänkar utan att behöva trycka nya QR-koder.
+
+    Då bygger vi det som ett riktigt kortbaserat musikquiz med en central databas. Det är den bästa lösningen om du planerar att ha många fysiska kort.
+
+    Grundprincipen: Varje kort får en unik QR-kod med ett kort-ID. När någon skannar kortet hämtar webbplatsen rätt YouTube-klipp från databasen.
+    Så fungerar systemet
+    Bopster – Create QR Music Cards & Play a Music Timeline Game
+     
+
+    Fysiskt kort
+    QR-kod: CARD-00125
+
+    Mobilen skannar QR-koden
+
+    Hämtar kortets unika ID
+
+    Databasen
+
+    Slår upp CARD-00125 och hämtar videolänken
+    Musikspelaren
+
+    Svart skärm · 1:20–1:30 · max två uppspelningar
+    Databasens upplägg
+
+    Jag rekommenderar Supabase som databas. Den kan hantera alla kort och videolänkar utan att du behöver bygga en egen server från grunden.
+
+    Exempel på hur korten sparas:
+
+    Kort-ID
+    	
+
+    YouTube-ID
+    	
+
+    Start
+    	
+
+    Slut
+
+    CARD-00125
+    	
+
+    5wUzpKCAD6k
+    	
+
+    80
+    	
+
+    90
+
+    CARD-00126
+    	
+
+    AbCdEf12345
+    	
+
+    45
+    	
+
+    55
+
+    CARD-00127
+    	
+
+    XyZ98765432
+    	
+
+    100
+    	
+
+    110
+
+    Varje kort kan även ha artist, låttitel och årtal i databasen, men dessa uppgifter ska inte skickas till den publika spelaren.
+    Jag skulle bygga tre delar
+
+        Spelaren – den svarta, maximerade videospelaren vi redan har arbetat fram.
+
+        QR-skannern – öppnar rätt kort automatiskt med mobilkameran.
+
+        Administrationspanelen – där du kan lägga till kort, ändra YouTube-länkar och hantera korten.
+    En viktig detalj
+
+    QR-koden ska innehålla en unik, slumpmässig identifierare, inte själva YouTube-länken.
+
+    Exempel:
+
+    https://dinhemsida.se/c/a8Kp92Lm
+
+    Då kan du byta YouTube-klipp i databasen utan att behöva trycka nya kort.
+
+    Två uppspelningar kan begränsas per sidladdning. Om du vill förhindra att någon får två nya försök genom att ladda om sidan kan vi även hantera det med en spelsession på servern.
+    Nästa steg
+
+    Jag behöver veta en sak innan vi bygger administrationsdelen:
+
+    Vem ska kunna lägga till och administrera kort?
+
+        Bara du, via en lösenordsskyddad adminsida.
+
+        Flera administratörer med egna inloggningar.
+
+    Jag rekommenderar det första till att börja med. Då håller vi systemet enkelt och lätt att underhålla.
+
+    Aha! Då är det alltså ett kortspel där varje fysiskt kort representerar en film, och när man skannar kortet spelas en trailer från YouTube. Då anpassar vi systemet efter filmer i stället för musik.
+    Så här blir upplägget
+    LUMAGU - CUT! Das große Filmduell | Das Filmspiel mit echten Trailern
+     
+
+    1. Fysiskt filmkort
+
+    Varje kort har en unik QR-kod.
+    Бесплатная qr в Владивостоке: как запустить и продвигать | X-QR
+     
+
+    2. Skanna kortet
+
+    Mobilen identifierar filmen via kortets ID.
+    5 Master Class Screenwriting Lessons Hidden in ‘Bring Her Back’ That Will Transform Your Horror Scripts | by Andrew Ngin | Medium
+     
+
+    3. Filmtrailern spelas
+
+    Svart startskärm, trailer utan synlig titel och möjlighet till en repris.
+    Databasen
+
+    Vi sparar exempelvis:
+
+    Fält
+    	
+
+    Exempel
+
+    Kort-ID
+    	
+
+    CARD-00125
+
+    Filmtitel
+    	
+
+    Hemligt
+
+    YouTube-ID
+    	
+
+    5wUzpKCAD6k
+
+    Starttid
+    	
+
+    80 sek
+
+    Sluttid
+    	
+
+    90 sek
+
+    Utgivningsår
+    	
+
+    1999
+
+    Filmtiteln och övriga svar hålls dolda från spelaren.
+    Jag föreslår också
+
+        En administratörssida där du lägger in filmer.
+
+        Unika QR-koder som kan skrivas ut på korten.
+
+        Automatisk hämtning av rätt trailer.
+
+        Två uppspelningar per kort och spelsession.
+
+        Ingen information som avslöjar filmen.
+
+        PWA-app för både iPhone och Android.
+    En fråga om spelets upplägg
+
+    Ska spelarna kunna skanna hur många olika filmkort som helst under samma spelomgång, eller ska det finnas en begränsning på exempelvis 10, 20 eller 50 kort?
+
+    Det påverkar hur vi utformar spelsessionerna.
+
+    Ja! Precis. Om du installerar hemsidan som en PWA på hemskärmen slipper du normalt webbläsarens sökfält, adressfält och vanliga verktygsfält när du öppnar den installerade appen.
+
+    Det fungerar på både iPhone och Android.
+    Så fungerar det
+
+        iPhone: Lägg till på hemskärmen via Safari.
+
+        Android: Installera appen via Chrome.
+
+        När du öppnar appen från ikonen visas den i fristående läge (standalone).
+
+        Din videosida kan då använda nästan hela skärmen.
+    För ditt filmspel
+
+    Jag rekommenderar att vi använder:
+    json
+
+    {
+      "display": "standalone",
+      "orientation": "landscape",
+      "background_color": "#000000",
+      "theme_color": "#000000"
+    }
+
+    Jag skulle dock behålla orientation: "any" om du vill kunna spela både stående och liggande.
+
+    Viktigt: QR-koderna bör öppnas direkt i den installerade appen om möjligt. En QR-skanning via mobilens vanliga kamera kan annars öppna länken i Safari eller Chrome i stället för PWA-appen. Det behöver vi ta hänsyn till när vi bygger skanningsflödet.
+
+    Ja, det är faktiskt normalt. En PWA öppnas i fristående läge när du startar den via ikonen på hemskärmen. Om du skannar en QR-kod med mobilens vanliga kamera öppnas länken normalt i webbläsaren.
+
+    Det finns dock några lösningar.
+    Alternativ 1 – Rekommenderat
+
+    Använd en QR-skanner inbyggd i själva PWA-appen.
+
+        Öppna spelappen från hemskärmen.
+
+        Tryck på Skanna kort.
+
+        Kameran läser QR-koden.
+
+        Filmen öppnas direkt i samma app, utan adressfält.
+    Alternativ 2
+
+    Använd mobilens vanliga kamera och öppna länken i webbläsaren. Då får du normalt webbläsarens verktygsfält.
+    Min rekommendation
+
+    Vi bygger in en QR-skanner direkt i din filmspelsapp. Då får du ett sammanhängande spelflöde:
+
+    Öppna appen → Skanna kort → Spela trailer → Repris → Skanna nästa kort.
+
+    Det gör att du aldrig behöver lämna appen eller gå tillbaka till hemskärmen mellan korten.
+
+    Perfekt! Då bygger vi in en QR-skanner direkt i filmspelsappen. Då behöver du aldrig lämna appen för att skanna nästa kort.
+    Så kommer appen att fungera
+    FILMSPELET
+    Skanna ett kort
+
+    Håll kortets QR-kod framför kameran
+    Kameran öppnas i appen
+
+    FILMSPEL
+
+    Nästa kort väntar
+        Skanna QR-koden på filmkortet.
+        Rätt trailer hämtas från databasen.
+        Spela trailern två gånger om du vill.
+        Tryck på Skanna nästa kort.
+    Jag bygger med dessa funktioner
+
+        Inbyggd QR-skanner med mobilkameran.
+
+        Databaskoppling för kort-ID och YouTube-klipp.
+
+        YouTube Nocookie.
+
+        Trailer från vald start- till sluttid.
+
+        Max två uppspelningar per kort.
+
+        Svart start- och slutskärm.
+
+        Ingen fullscreen.
+
+        Automatisk återgång till skannern efter avslutad trailer.
+
+        Stöd för iPhone och Android.
+    En sak behöver jag veta
+
+    Vill du att kameran ska starta automatiskt när appen öppnas, eller vill du ha en startsida med en knapp?
+
+    Startsida med knapp – tryck på Skanna kort.
+
+    Automatisk kamera – kameran startar direkt när appen öppnas.
+
+    Min rekommendation är startsida med knapp, så att kameran inte behöver vara aktiv hela tiden.
+
+    Då bygger vi appen med en enkel startsida och en tydlig knapp för att starta kameran. När ett kort skannas hämtas filmens trailer, och efter uppspelningen kan man spela en repris eller gå tillbaka till skannern.
+
+    Vi använder samma upplägg för iPhone och Android, med en installerbar PWA och en databas för korten.
+    Appens struktur
+
+        Startsida: FILMSPELET och knappen Skanna kort.
+
+        Skanner: Mobilkameran läser kortets QR-kod.
+
+        Filmspelare: Svart skärm, trailer 1:20–1:30, högst två uppspelningar.
+
+        Nästa kort: Tillbaka till QR-skannern utan att lämna appen.
+    1. Startsidan och spelaren
+
+    Här är första versionen av appen. Den innehåller startsida, QR-skanner, databaskoppling och videospelare.
+
+
+    <!DOCTYPE html>
+    <html lang="sv">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <meta name="theme-color" content="#000000">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+    <link rel="manifest" href="manifest.json">
+
+    <title>Filmspelet</title>
+
+    <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: #000;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    .screen {
+      display: none;
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+      background: #000;
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    button {
+      background: white;
+      color: black;
+      border: none;
+      padding: 17px 30px;
+      border-radius: 12px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .4;
+    }
+
+    /* STARTSIDA */
+
+    .logo {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+    }
+
+    .subtitle {
+      color: #888;
+      margin-bottom: 45px;
+    }
+
+    /* QR-SKANNER */
+
+    #reader {
+      width: min(90vw, 450px);
+      margin: 25px auto;
+    }
+
+    #reader video {
+      border-radius: 15px;
+    }
+
+    .back-button {
+      background: #222;
+      color: white;
+      margin-top: 20px;
+    }
+
+    /* VIDEOSPELARE */
+
+    .video-wrapper {
+      width: min(100vw, 177.7778dvh);
+      height: min(100dvh, 56.25vw);
+      position: relative;
+      overflow: hidden;
+      background: black;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      width: 100%;
+      height: calc(100% + 180px);
+      top: -90px;
+      left: 0;
+      border: 0;
+    }
+
+    .video-cover {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 5;
+      gap: 20px;
+    }
+
+    .video-cover button {
+      background: #fff;
+      color: #000;
+    }
+
+    #playerScreen {
+      justify-content: center;
+    }
+
+    .status {
+      color: #888;
+      font-size: 14px;
+      text-align: center;
+      padding: 15px;
+    }
+
+    </style>
+    </head>
+
+    <body>
+
+    <!-- STARTSIDA -->
+
+    <section id="homeScreen" class="screen active">
+
+      <div class="logo">FILMSPELET</div>
+
+      <div class="subtitle">
+        Skanna ett kort och spela trailern
+      </div>
+
+      <button onclick="openScanner()">
+        ◉ SKANNA KORT
+      </button>
+
+    </section>
+
+
+    <!-- QR-SKANNER -->
+
+    <section id="scannerScreen" class="screen">
+
+      <h2>Skanna filmkort</h2>
+
+      <p class="status">
+        Rikta kameran mot kortets QR-kod
+      </p>
+
+      <div id="reader"></div>
+
+      <p id="scannerStatus" class="status"></p>
+
+      <button class="back-button"
+              onclick="showScreen('homeScreen')">
+        Tillbaka
+      </button>
+
+    </section>
+
+
+    <!-- VIDEOSPELARE -->
+
+    <section id="playerScreen" class="screen">
+
+      <div class="video-wrapper" id="videoWrapper">
+
+        <div id="videoFrame"></div>
+
+        <div class="video-cover" id="videoCover">
+          <p id="videoMessage">Redo att spela</p>
+          <button id="videoButton" onclick="playTrailer()">
+            ▶ SPELA TRAILER
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- BIBLIOTEK -->
+
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+
+    /* ===================================
+       DATABASINSTÄLLNINGAR
+    =================================== */
+
+    const SUPABASE_URL = "DIN_SUPABASE_URL";
+    const SUPABASE_KEY = "DIN_SUPABASE_ANON_KEY";
+
+    const db = supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+
+    /* ===================================
+       GLOBALA VARIABLER
+    =================================== */
+
+    let scanner = null;
+    let currentMovie = null;
+    let ytPlayer = null;
+    let plays = 0;
+    const maxPlays = 2;
+    let videoApiPromise;
+
+
+    /* ===================================
+       SKÄRMVÄXLING
+    =================================== */
+
+    function showScreen(id) {
+
+      document.querySelectorAll(".screen")
+        .forEach(screen => screen.classList.remove("active"));
+
+      document.getElementById(id)
+        .classList.add("active");
+
+    }
+
+
+    /* ===================================
+       QR-SKANNER
+    =================================== */
+
+    async function openScanner() {
+
+      showScreen("scannerScreen");
+
+      document.getElementById("scannerStatus").textContent =
+        "Startar kameran...";
+
+      try {
+
+        scanner = new Html5Qrcode("reader");
+
+        await scanner.start(
+          { facingMode: "environment" },
+          {
+            fps: 10,
+            qrbox: {
+              width: 230,
+              height: 230
+            }
+          },
+          async (decodedText) => {
+
+            await scanner.stop();
+            scanner = null;
+
+            await loadMovie(decodedText);
+
+          }
+        );
+
+        document.getElementById("scannerStatus").textContent =
+          "Kameran är redo.";
+
+      } catch (error) {
+
+        document.getElementById("scannerStatus").textContent =
+          "Kunde inte starta kameran. Kontrollera kamerabehörigheten.";
+
+      }
+
+    }
+
+
+    /* ===================================
+       HÄMTA KORT FRÅN DATABASEN
+    =================================== */
+
+    function extractCardId(value) {
+
+      try {
+
+        const url = new URL(value);
+
+        const parts = url.pathname.split("/").filter(Boolean);
+
+        return parts[parts.length - 1];
+
+      } catch {
+
+        return value.trim();
+
+      }
+
+    }
+
+
+    async function loadMovie(qrValue) {
+
+      showScreen("playerScreen");
+
+      document.getElementById("videoCover").style.display = "flex";
+
+      document.getElementById("videoMessage").textContent =
+        "Hämtar film...";
+
+      document.getElementById("videoButton").style.display = "none";
+
+      const cardId = extractCardId(qrValue);
+
+      const { data, error } = await db
+        .from("cards")
+        .select("youtube_id,start_seconds,end_seconds")
+        .eq("slug", cardId)
+        .eq("active", true)
+        .single();
+
+      if (error || !data) {
+
+        document.getElementById("videoMessage").textContent =
+          "Kortet kunde inte hittas.";
+
+        document.getElementById("videoButton").textContent =
+          "Skanna igen";
+
+        document.getElementById("videoButton").style.display = "block";
+
+        document.getElementById("videoButton").onclick =
+          returnToScanner;
+
+        return;
+
+      }
+
+      currentMovie = data;
+      plays = 0;
+
+      document.getElementById("videoMessage").textContent =
+        "Redo att spela";
+
+      document.getElementById("videoButton").textContent =
+        "▶ SPELA TRAILER";
+
+      document.getElementById("videoButton").onclick =
+        playTrailer;
+
+      document.getElementById("videoButton").style.display =
+        "block";
+
+    }
+
+
+    /* ===================================
+       YOUTUBE API
+    =================================== */
+
+    function loadYouTubeAPI() {
+
+      if (videoApiPromise) return videoApiPromise;
+
+      videoApiPromise = new Promise((resolve) => {
+
+        window.onYouTubeIframeAPIReady = resolve;
+
+        const script = document.createElement("script");
+
+        script.src = "https://www.youtube.com/iframe_api";
+
+        document.head.appendChild(script);
+
+      });
+
+      return videoApiPromise;
+
+    }
+
+
+    /* ===================================
+       SPELA TRAILER
+    =================================== */
+
+    async function playTrailer() {
+
+      if (!currentMovie || plays >= maxPlays) return;
+
+      await loadYouTubeAPI();
+
+      plays++;
+
+      document.getElementById("videoCover").style.display = "flex";
+      document.getElementById("videoMessage").textContent =
+        "Laddar trailer...";
+
+      document.getElementById("videoButton").style.display = "none";
+
+      if (ytPlayer) {
+        ytPlayer.destroy();
+        ytPlayer = null;
+      }
+
+      document.getElementById("videoFrame").innerHTML =
+        '<div id="youtube-player"></div>';
+
+      ytPlayer = new YT.Player("youtube-player", {
+
+        host: "https://www.youtube-nocookie.com",
+
+        width: "100%",
+        height: "100%",
+
+        videoId: currentMovie.youtube_id,
+
+        playerVars: {
+
+          start: currentMovie.start_seconds,
+          end: currentMovie.end_seconds,
+          autoplay: 1,
+          controls: 1,
+          rel: 0,
+          modestbranding: 1,
+          fs: 0,
+          playsinline: 1
+
+        },
+
+        events: {
+
+          onReady: function(event) {
+
+            event.target.seekTo(
+              currentMovie.start_seconds,
+              true
+            );
+
+            event.target.playVideo();
+
+          },
+
+          onStateChange: function(event) {
+
+            if (event.data === YT.PlayerState.PLAYING) {
+
+              document.getElementById("videoCover").style.display =
+                "none";
+
+            }
+
+            if (event.data === YT.PlayerState.ENDED) {
+
+              showEndScreen();
+
+            }
+
+          }
+
+        }
+
+      });
+
+    }
+
+
+    /* ===================================
+       SLUTSKÄRM / REPRIS
+    =================================== */
+
+    function showEndScreen() {
+
+      document.getElementById("videoCover").style.display =
+        "flex";
+
+      document.getElementById("videoMessage").textContent =
+        "Trailern är slut";
+
+      const button = document.getElementById("videoButton");
+
+      button.style.display = "block";
+
+      if (plays < maxPlays) {
+
+        button.textContent = "↻ SPELA REPRIS";
+
+        button.onclick = playTrailer;
+
+      } else {
+
+        button.textContent = "SKANNA NÄSTA KORT";
+
+        button.onclick = returnToScanner;
+
+      }
+
+    }
+
+
+    /* ===================================
+       TILLBAKA TILL SKANNER
+    =================================== */
+
+    async function returnToScanner() {
+
+      if (ytPlayer) {
+
+        ytPlayer.destroy();
+        ytPlayer = null;
+
+      }
+
+      currentMovie = null;
+      plays = 0;
+
+      document.getElementById("videoFrame").innerHTML = "";
+
+      await openScanner();
+
+    }
+
+
+    /* ===================================
+       PWA
+    =================================== */
+
+    if ("serviceWorker" in navigator) {
+
+      navigator.serviceWorker.register("./sw.js")
+        .catch(console.error);
+
+    }
+
+    </script>
+
+    </body>
+    </html>
+
+    Copied
+    2. Databasen
+
+    Skapa en tabell i Supabase med följande SQL:
+    sql
+
+
+    create table public.cards (
+      id bigint generated always as identity primary key,
+      slug text unique not null,
+      youtube_id text not null,
+      start_seconds integer not null default 0,
+      end_seconds integer not null default 10,
+      active boolean not null default true
+    );
+
+    alter table public.cards enable row level security;
+
+    create policy "Public can read active cards"
+    on public.cards
+    for select
+    to anon
+    using (active = true);
+
+    grant select (
+      slug,
+      youtube_id,
+      start_seconds,
+      end_seconds,
+      active
+    )
+    on public.cards to anon;
+
+    Lägg sedan in testkortet:
+    sql
+
+
+    insert into public.cards
+    (slug, youtube_id, start_seconds, end_seconds)
+    values
+    ('a8Kp92Lm', '5wUzpKCAD6k', 80, 90);
+
+    Nu kan QR-koden innehålla:
+
+    https://dinhemsida.se/c/a8Kp92Lm
+    3. PWA-inställningar
+
+    Skapa manifest.json:
+    json
+
+
+    {
+      "name": "Filmspelet",
+      "short_name": "Filmspelet",
+      "start_url": "./",
+      "scope": "./",
+      "display": "standalone",
+      "orientation": "any",
+      "background_color": "#000000",
+      "theme_color": "#000000",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        },
+        {
+          "src": "icon-512.png",
+          "sizes": "512x512",
+          "type": "image/png"
+        }
+      ]
+    }
+
+    Skapa också sw.js:
+    javascript
+
+
+    const CACHE = "filmspelet-v1";
+
+    self.addEventListener("install", event => {
+      event.waitUntil(
+        caches.open(CACHE).then(cache =>
+          cache.addAll([
+            "./",
+            "./index.html",
+            "./manifest.json"
+          ])
+        )
+      );
+    });
+
+    self.addEventListener("activate", event => {
+      event.waitUntil(
+        caches.keys().then(keys =>
+          Promise.all(
+            keys
+              .filter(key => key !== CACHE)
+              .map(key => caches.delete(key))
+          )
+        )
+      );
+    });
+
+    4. Vad som återstår innan appen kan användas
+        Skapa ett Supabase-projekt och lägg in URL och anon-nyckel i HTML-filen.
+        Publicera webbplatsen på en HTTPS-adress.
+
+        Skapa appikonerna icon-192.png och icon-512.png.
+        Skapa QR-koder med kortens unika ID.
+        Installera PWA:n på mobilerna och testa kameran.
+
+    Viktigt om säkerheten: Den här första versionen är en fungerande grund. Den begränsar uppspelningar i webbläsaren per sidladdning, inte på serversidan. Om du vill förhindra att spelare kringgår gränsen genom att ladda om sidan behöver vi lägga till spelsessioner i databasen. Lägg inte filmtitlar eller facit i den publikt åtkomliga korttabellen.
+    Nästa steg
+
+    För att göra detta till en komplett, användbar app behöver vi koppla in din databas och publicera filerna. QR-skanningen kräver HTTPS och kamerabehörighet. YouTube kan dessutom fortfarande visa vissa egna överlägg; Nocookie och svart täckskärm ger inte full kontroll över YouTubes gränssnitt.
+
+    Absolut! Vi kan bygga Filmspelet med vanlig JavaScript, JSON och HTML, utan Supabase eller annan extern databas.
+
+    Det gör systemet enklare att hosta och administrera.
+
+    Jag föreslår följande struktur:
+    Filstruktur
+    text
+
+    filmspelet/
+    ├── index.html
+    ├── style.css
+    ├── app.js
+    ├── movies.json
+    ├── manifest.json
+    ├── sw.js
+    └── icons/
+        ├── icon-192.png
+        └── icon-512.png
+
+    1. movies.json
+
+    Här sparas alla filmkort. Varje QR-kod identifierar ett kort med ett unikt ID.
+    json
+
+
+    {
+      "cards": [
+        {
+          "id": "a8Kp92Lm",
+          "youtubeId": "5wUzpKCAD6k",
+          "start": 80,
+          "end": 90,
+          "active": true
+        },
+        {
+          "id": "b7Jm43Qx",
+          "youtubeId": "ANOTHER_VIDEO_ID",
+          "start": 60,
+          "end": 75,
+          "active": true
+        }
+      ]
+    }
+
+    2. index.html
+
+
+    <!DOCTYPE html>
+    <html lang="sv">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport"
+            content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+      <meta name="theme-color" content="#000000">
+      <meta name="apple-mobile-web-app-capable" content="yes">
+      <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+      <title>Filmspelet</title>
+
+      <link rel="manifest" href="manifest.json">
+      <link rel="stylesheet" href="style.css">
+
+      <script src="https://unpkg.com/html5-qrcode"></script>
+    </head>
+
+    <body>
+
+      <main id="homeScreen" class="screen active">
+        <h1>FILMSPELET</h1>
+        <p>Skanna ett kort och spela trailern</p>
+        <button id="scanButton">◉ SKANNA KORT</button>
+      </main>
+
+      <main id="scannerScreen" class="screen">
+        <h2>Skanna filmkort</h2>
+        <p>Rikta kameran mot QR-koden</p>
+        <div id="reader"></div>
+        <p id="scannerStatus"></p>
+        <button class="secondary" id="homeButton">Tillbaka</button>
+      </main>
+
+      <main id="playerScreen" class="screen">
+        <div class="video-wrapper" id="videoWrapper">
+          <div id="videoFrame"></div>
+
+          <div class="video-cover" id="videoCover">
+            <p id="videoMessage">Redo att spela</p>
+            <button id="videoButton">▶ SPELA TRAILER</button>
+          </div>
+        </div>
+      </main>
+
+      <script src="https://www.youtube.com/iframe_api"></script>
+      <script src="app.js"></script>
+
+    </body>
+    </html>
+
+    Copied
+    3. style.css
+    css
+
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background: #000;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    .screen {
+      display: none;
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+      background: #000;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    h1 {
+      font-size: 38px;
+      letter-spacing: 3px;
+      margin-bottom: 15px;
+    }
+
+    p {
+      color: #999;
+      margin-bottom: 25px;
+    }
+
+    button {
+      background: white;
+      color: black;
+      border: none;
+      border-radius: 12px;
+      padding: 17px 30px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .secondary {
+      background: #222;
+      color: white;
+      margin-top: 20px;
+    }
+
+    #reader {
+      width: min(90vw, 450px);
+      margin: 25px auto;
+    }
+
+    .video-wrapper {
+      width: min(100vw, 177.7778dvh);
+      height: min(100dvh, 56.25vw);
+      position: relative;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      width: 100%;
+      height: calc(100% + 180px);
+      top: -90px;
+      left: 0;
+      border: 0;
+    }
+
+    .video-cover {
+      position: absolute;
+      inset: 0;
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      z-index: 5;
+    }
+
+    .video-cover button {
+      background: white;
+      color: black;
+    }
+
+    .video-cover.hidden {
+      display: none;
+    }
+
+    4. app.js
+
+    Här ligger all logik: QR-skanning, JSON-inläsning, YouTube och repriser.
+    javascript
+
+
+    let cards = [];
+    let currentMovie = null;
+    let scanner = null;
+    let ytPlayer = null;
+    let plays = 0;
+
+    const MAX_PLAYS = 2;
+
+    const $ = id => document.getElementById(id);
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+      });
+
+      $(id).classList.add("active");
+    }
+
+    async function loadCards() {
+      const response = await fetch("./movies.json");
+
+      if (!response.ok) {
+        throw new Error("Kunde inte läsa movies.json");
+      }
+
+      const data = await response.json();
+      cards = data.cards;
+    }
+
+    async function openScanner() {
+      showScreen("scannerScreen");
+      $("scannerStatus").textContent = "Startar kameran...";
+
+      try {
+        scanner = new Html5Qrcode("reader");
+
+        await scanner.start(
+          { facingMode: "environment" },
+          { fps: 10, qrbox: { width: 230, height: 230 } },
+
+          async decodedText => {
+            await scanner.stop();
+            scanner = null;
+
+            const id = extractCardId(decodedText);
+            await selectCard(id);
+          }
+        );
+
+        $("scannerStatus").textContent = "Kameran är redo.";
+
+      } catch (error) {
+        $("scannerStatus").textContent =
+          "Kameran kunde inte startas. Kontrollera behörigheten.";
+      }
+    }
+
+    function extractCardId(value) {
+      try {
+        const url = new URL(value);
+        const parts = url.pathname.split("/").filter(Boolean);
+        return parts.at(-1);
+      } catch {
+        return value.trim();
+      }
+    }
+
+    async function selectCard(id) {
+      currentMovie = cards.find(
+        card => card.id === id && card.active
+      );
+
+      showScreen("playerScreen");
+
+      plays = 0;
+
+      $("videoCover").classList.remove("hidden");
+      $("videoMessage").textContent = currentMovie
+        ? "Redo att spela"
+        : "Kortet kunde inte hittas";
+
+      $("videoButton").style.display = "block";
+      $("videoButton").textContent = currentMovie
+        ? "▶ SPELA TRAILER"
+        : "SKANNA IGEN";
+
+      $("videoButton").onclick = currentMovie
+        ? playTrailer
+        : returnToScanner;
+    }
+
+    function playTrailer() {
+      if (!currentMovie || plays >= MAX_PLAYS) return;
+
+      plays++;
+
+      $("videoCover").classList.remove("hidden");
+      $("videoMessage").textContent = "Laddar trailer...";
+      $("videoButton").style.display = "none";
+
+      if (ytPlayer) {
+        ytPlayer.destroy();
+        ytPlayer = null;
+      }
+
+      $("videoFrame").innerHTML =
+        '<div id="youtube-player"></div>';
+
+      ytPlayer = new YT.Player("youtube-player", {
+        host: "https://www.youtube-nocookie.com",
+        width: "100%",
+        height: "100%",
+        videoId: currentMovie.youtubeId,
+
+        playerVars: {
+          start: currentMovie.start,
+          end: currentMovie.end,
+          autoplay: 1,
+          controls: 1,
+          rel: 0,
+          modestbranding: 1,
+          fs: 0,
+          playsinline: 1
+        },
+
+        events: {
+          onReady: event => {
+            event.target.seekTo(currentMovie.start, true);
+            event.target.playVideo();
+          },
+
+          onStateChange: event => {
+            if (event.data === YT.PlayerState.PLAYING) {
+              $("videoCover").classList.add("hidden");
+            }
+
+            if (event.data === YT.PlayerState.ENDED) {
+              showEndScreen();
+            }
+          }
+        }
+      });
+    }
+
+    function showEndScreen() {
+      $("videoCover").classList.remove("hidden");
+      $("videoMessage").textContent = "Trailern är slut";
+
+      $("videoButton").style.display = "block";
+
+      if (plays < MAX_PLAYS) {
+        $("videoButton").textContent = "↻ SPELA REPRIS";
+        $("videoButton").onclick = playTrailer;
+      } else {
+        $("videoButton").textContent = "SKANNA NÄSTA KORT";
+        $("videoButton").onclick = returnToScanner;
+      }
+    }
+
+    async function returnToScanner() {
+      if (ytPlayer) {
+        ytPlayer.destroy();
+        ytPlayer = null;
+      }
+
+      currentMovie = null;
+      plays = 0;
+
+      $("videoFrame").innerHTML = "";
+
+      await openScanner();
+    }
+
+    // Knappar
+    $("scanButton").addEventListener("click", openScanner);
+
+    $("homeButton").addEventListener("click", async () => {
+      if (scanner) {
+        await scanner.stop();
+        scanner = null;
+      }
+
+      showScreen("homeScreen");
+    });
+
+    // PWA
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js")
+        .catch(console.error);
+    }
+
+    // Läs kortdatabasen
+    loadCards().catch(error => {
+      console.error(error);
+    });
+
+    5. manifest.json
+    json
+
+
+    {
+      "name": "Filmspelet",
+      "short_name": "Filmspelet",
+      "start_url": "./",
+      "scope": "./",
+      "display": "standalone",
+      "orientation": "any",
+      "background_color": "#000000",
+      "theme_color": "#000000",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        },
+        {
+          "src": "icons/icon-512.png",
+          "sizes": "512x512",
+          "type": "image/png"
+        }
+      ]
+    }
+
+    6. sw.js
+    javascript
+
+
+    const CACHE = "filmspelet-v1";
+
+    self.addEventListener("install", event => {
+      event.waitUntil(
+        caches.open(CACHE).then(cache =>
+          cache.addAll([
+            "./",
+            "./index.html",
+            "./style.css",
+            "./app.js",
+            "./manifest.json"
+          ])
+        )
+      );
+    });
+
+    self.addEventListener("activate", event => {
+      event.waitUntil(
+        caches.keys().then(keys =>
+          Promise.all(
+            keys
+              .filter(key => key !== CACHE)
+              .map(key => caches.delete(key))
+          )
+        )
+      );
+    });
+
+    Hur du lägger till nya filmkort
+
+    Du behöver bara lägga till en ny post i movies.json:
+    json
+
+    {
+      "id": "filmkort003",
+      "youtubeId": "DIN_YOUTUBE_ID",
+      "start": 80,
+      "end": 90,
+      "active": true
+    }
+
+    QR-koden ska peka på:
+    text
+
+    https://dinhemsida.se/c/filmkort003
+
+    Viktigt: Detta är en statisk JSON-lösning. Filen måste publiceras på en HTTPS-webbserver, och den publika JSON-filen är inte en säker plats för hemliga facit. För att QR-länkarna ska fungera behöver webbservern också konfigureras att hantera /c/filmkort003 genom att visa index.html. Den här versionen har inte heller serverbaserad begränsning av repriser.
+    Nästa steg
+
+    Jag skulle därefter lägga till en separat admin.html där du kan lägga till filmer, klistra in YouTube-länkar och automatiskt skapa QR-koder utan att behöva redigera JSON-filen manuellt.
+
+    GitHub Pages passar faktiskt väldigt bra för Filmspelet! Du kan hosta hela appen gratis som en statisk webbplats med HTML, CSS, JavaScript och JSON.
+
+    Du behöver ingen egen server.
+    1. Så kan GitHub-projektet se ut
+
+    Skapa ett repository, exempelvis filmspelet.
+    text
+
+    filmspelet/
+    │
+    ├── index.html
+    ├── style.css
+    ├── app.js
+    ├── movies.json
+    ├── manifest.json
+    ├── sw.js
+    │
+    ├── admin.html
+    │
+    └── icons/
+        ├── icon-192.png
+        └── icon-512.png
+
+    2. Vad fungerar på GitHub Pages?
+
+    Funktion
+    	
+
+    Fungerar?
+
+    QR-skanning med kamera
+    	
+
+    Ja
+
+    JSON-databas
+    	
+
+    Ja
+
+    YouTube Nocookie
+    	
+
+    Ja
+
+    PWA-installation
+    	
+
+    Ja
+
+    iPhone och Android
+    	
+
+    Ja
+
+    Två uppspelningar
+    	
+
+    Ja
+
+    Offlinefunktion
+    	
+
+    Delvis
+
+    Ändra JSON från hemsidan
+    	
+
+    Nej
+
+    Det sista är viktigt: GitHub Pages är bara för publicering. JavaScript i webbläsaren kan läsa movies.json, men inte skriva tillbaka ändringar till GitHub utan en separat autentiserad lösning.
+    3. Publicera hemsidan
+
+        Skapa ett konto på 
+        GitHub.
+
+        Skapa ett nytt repository som heter filmspelet.
+
+        Ladda upp filerna.
+
+        Gå till Settings → Pages.
+
+        Välj Deploy from a branch.
+
+        Välj main och / (root).
+
+        Spara.
+
+    Din webbplats får då en adress ungefär så här:
+
+    https://dittkonto.github.io/filmspelet/
+    4. En viktig ändring för QR-koderna
+
+    Eftersom GitHub Pages använder en undermapp behöver vi anpassa QR-länkarna.
+
+    Exempel:
+    text
+
+    https://dittkonto.github.io/filmspelet/c/a8Kp92Lm
+
+    GitHub Pages kan inte automatiskt hantera dynamiska adresser som /c/a8Kp92Lm utan särskild routing. Vi kan därför använda en enklare lösning:
+    text
+
+    https://dittkonto.github.io/filmspelet/?card=a8Kp92Lm
+
+    I app.js lägger vi till:
+    javascript
+
+    const params = new URLSearchParams(location.search);
+    const cardId = params.get("card");
+
+    if (cardId) {
+      loadCards().then(() => selectCard(cardId));
+    }
+
+    Då kan varje QR-kod öppna rätt filmkort direkt.
+    5. Min rekommendation
+
+    Jag skulle bygga vidare med tre viktiga förbättringar:
+
+        Automatisk kortidentifiering: QR-koden öppnar rätt trailer direkt.
+
+        Adminpanel: Skapa filmkort och generera QR-koder.
+
+        Versionshantering: Uppdatera movies.json och publicera nya kort via GitHub.
+
+    En sak till: för PWA bör vi se till att service workern hanterar uppdateringar av movies.json så att nya kort inte fastnar i gammal cache.
+
+    En fråga innan vi bygger administrationspanelen: Vill du kunna lägga till nya filmer direkt via en adminpanel på hemsidan, utan att behöva gå in på GitHub och ändra movies.json manuellt?
+
+    På GitHub Pages kan vi använda en egen 404.html för att lösa ett problem med QR-länkar och direktöppning av filmkort.
+
+    GitHub Pages har ingen inbyggd dynamisk routing. Om någon öppnar exempelvis:
+    text
+
+    https://dittkonto.github.io/filmspelet/c/a8Kp92Lm
+
+    försöker GitHub hitta en faktisk fil eller mapp som heter /c/a8Kp92Lm. Den finns inte, så GitHub visar 404.
+
+    Men vi kan utnyttja 404-sidan för att lösa detta!
+    Så fungerar det
+
+    QR-kod skannas
+
+    /filmspelet/c/a8Kp92Lm
+
+    GitHub hittar ingen sida
+
+    Visar 404.html
+
+    JavaScript läser kort-ID
+
+    a8Kp92Lm
+
+    Rätt filmtrailer öppnas
+    1. Skapa 404.html
+
+    Lägg denna fil i samma mapp som index.html.
+
+
+    <!DOCTYPE html>
+    <html lang="sv">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="theme-color" content="#000000">
+      <title>Filmspelet</title>
+    </head>
+    <body style="background:#000;color:white">
+
+    <script>
+    const path = window.location.pathname;
+
+    // Läs ut kort-ID från /c/KORT-ID
+    const match = path.match(/\/c\/([^/]+)\/?$/);
+
+    if (match) {
+      const cardId = encodeURIComponent(match[1]);
+
+      // Skicka vidare till huvudsidan
+      window.location.replace(
+        "/filmspelet/?card=" + cardId
+      );
+    } else {
+      window.location.replace("/filmspelet/");
+    }
+    </script>
+
+    </body>
+    </html>
+
+    Copied
+
+    Byt filmspelet om ditt repository heter något annat.
+    2. Anpassa app.js
+
+    Lägg till detta i slutet av app.js:
+    javascript
+
+
+    const params = new URLSearchParams(location.search);
+    const cardId = params.get("card");
+
+    if (cardId) {
+      loadCards().then(() => selectCard(cardId));
+    }
+
+    Se till att du inte samtidigt har en annan automatisk anropning av loadCards() som skapar onödiga dubbla inläsningar.
+    3. Dina QR-koder kan nu se ut så här
+    text
+
+    https://dittkonto.github.io/filmspelet/c/a8Kp92Lm
+
+    Du behöver alltså inte skapa en fysisk HTML-fil för varje filmkort.
+    En viktig detalj
+
+    Det här fungerar för att öppna korten, men en omdirigering från 404-sidan kan påverka hur PWA:n öppnas och installeras. Därför rekommenderar jag egentligen en ännu enklare lösning för ditt spel:
+
+    Använd QR-adresser med ?card= direkt. Då slipper du 404-hanteringen helt.
+
+    Exempel:
+    text
+
+    https://dittkonto.github.io/filmspelet/?card=a8Kp92Lm
+
+    Min rekommendation: Använd den senare lösningen. Den är enklare, mer robust och passar GitHub Pages och din PWA bättre.
+
+    Då verkar QR-koden öppna rätt webbplats, men JavaScript hittar inte kortet a8Kp92Lm i movies.json.
+
+    Det finns några saker vi behöver kontrollera.
+    1. Kontrollera movies.json
+
+    Eftersom din GitHub-adress är https://movietimeline.github.io/watch/ ska filen ligga här:
+
+    https://movietimeline.github.io/watch/movies.json
+
+    Öppna länken i webbläsaren. Du ska få ungefär detta:
+    json
+
+    {
+      "cards": [
+        {
+          "id": "a8Kp92Lm",
+          "youtubeId": "5wUzpKCAD6k",
+          "start": 80,
+          "end": 90,
+          "active": true
+        }
+      ]
+    }
+
+    Kontrollera särskilt att:
+
+        ID är exakt a8Kp92Lm.
+
+        Filnamnet verkligen är movies.json.
+
+        JSON-filen ligger i samma mapp som index.html.
+
+        Kortet har "active": true.
+    2. Kontrollera app.js
+
+    Din funktion för att hitta kortet ska se ut så här:
+    javascript
+
+    async function selectCard(id) {
+
+      console.log("Söker efter kort:", id);
+      console.log("Tillgängliga kort:", cards);
+
+      currentMovie = cards.find(
+        card => card.id === id && card.active === true
+      );
+
+      if (!currentMovie) {
+        console.error("Kortet hittades inte:", id);
+      }
+
+      showScreen("playerScreen");
+
+      // Fortsätt med resten av din funktion...
+    }
+
+    3. Kontrollera att kortet läses in
+
+    Använd följande kod längst ned i app.js:
+    javascript
+
+    async function initializeApp() {
+      try {
+        await loadCards();
+
+        const params = new URLSearchParams(
+          window.location.search
+        );
+
+        const cardId = params.get("card");
+
+        if (cardId) {
+          await selectCard(cardId);
+        }
+
+      } catch (error) {
+        console.error("Fel vid laddning:", error);
+      }
+    }
+
+    initializeApp();
+
+    Ta samtidigt bort eventuella gamla fristående anrop till loadCards() så att databasen inte laddas två gånger.
+    4. Testa igen
+
+    Din QR-adress är korrekt formaterad:
+
+    Testadress
+
+    https://movietimeline.github.io/watch/?card=a8Kp92Lm
+
+    Kan du börja med att öppna denna adress?
+    Öppna din movies.json 
+
+    Om du klistrar in innehållet här kan jag se exakt varför kortet inte hittas och ge dig rätt kod.
+
+    Okej, då har vi ringat in problemet. Det verkar som att QR-skanningen fungerar, men att det finns ett problem med hur appen laddar kortet eller startar videon på mobilen.
+
+    Det är sannolikt två separata saker:
+
+        Kortet hittas inte: Mobilen kan ha en gammal cachad version av movies.json eller app.js.
+
+        Trailern laddas inte: YouTube-spelaren kan inte alltid starta automatiskt efter en omdirigering eller när mobilen öppnar länken från kameran.
+
+    Jag skulle ändra lösningen så att den:
+
+        Hämtar JSON-filen med cache avstängd.
+
+        Läser kort-ID direkt från URL:en.
+
+        Visar ett tydligt fel om kortet saknas.
+
+        Startar YouTube först efter att användaren trycker på play.
+
+        Behåller Nocookie och två uppspelningar.
+    1. Ersätt app.js med denna version
+
+    Den här versionen har bättre felhantering och fungerar både när kortet öppnas via QR-kamera och när länken öppnas direkt.
+    javascript
+
+
+    let cards = [];
+    let currentMovie = null;
+    let scanner = null;
+    let ytPlayer = null;
+    let plays = 0;
+
+    const MAX_PLAYS = 2;
+
+    const $ = id => document.getElementById(id);
+
+
+    // ================================
+    // VISA SKÄRM
+    // ================================
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+      });
+
+      $(id).classList.add("active");
+    }
+
+
+    // ================================
+    // LADDA JSON
+    // ================================
+
+    async function loadCards() {
+
+      const response = await fetch(
+        new URL("./movies.json", location.href),
+        { cache: "no-store" }
+      );
+
+      if (!response.ok) {
+        throw new Error("movies.json kunde inte laddas: " + response.status);
+      }
+
+      const data = await response.json();
+
+      if (!data.cards || !Array.isArray(data.cards)) {
+        throw new Error("Felaktigt format i movies.json");
+      }
+
+      cards = data.cards;
+
+      console.log("Filmkort laddade:", cards.length);
+    }
+
+
+    // ================================
+    // STARTA APPEN
+    // ================================
+
+    async function initializeApp() {
+
+      try {
+
+        await loadCards();
+
+        const params = new URLSearchParams(location.search);
+        const cardId = params.get("card");
+
+        if (cardId) {
+          await selectCard(cardId);
+        } else {
+          showScreen("homeScreen");
+        }
+
+      } catch (error) {
+
+        console.error(error);
+
+        showScreen("homeScreen");
+
+        alert("Kunde inte ladda filmkorten. Kontrollera internetanslutningen.");
+
+      }
+    }
+
+
+    // ================================
+    // HITTA FILMKORT
+    // ================================
+
+    async function selectCard(id) {
+
+      const cleanId = id.trim();
+
+      console.log("Söker efter:", cleanId);
+
+      currentMovie = cards.find(card =>
+        String(card.id).trim() === cleanId &&
+        card.active !== false
+      );
+
+      showScreen("playerScreen");
+
+      plays = 0;
+
+      $("videoCover").classList.remove("hidden");
+
+      if (!currentMovie) {
+
+        $("videoMessage").textContent =
+          "Kortet kunde inte hittas";
+
+        $("videoButton").textContent = "TILLBAKA";
+
+        $("videoButton").style.display = "block";
+        $("videoButton").onclick = returnToScanner;
+
+        console.error("Kort saknas:", cleanId);
+        console.log("Tillgängliga kort:", cards);
+
+        return;
+      }
+
+      $("videoMessage").textContent = "Redo att spela";
+
+      $("videoButton").textContent = "▶ SPELA TRAILER";
+      $("videoButton").style.display = "block";
+      $("videoButton").onclick = playTrailer;
+    }
+
+
+    // ================================
+    // LADDA YOUTUBE API
+    // ================================
+
+    function loadYouTubeAPI() {
+
+      if (window.YT && window.YT.Player) {
+        return Promise.resolve();
+      }
+
+      return new Promise(resolve => {
+
+        const previousCallback = window.onYouTubeIframeAPIReady;
+
+        window.onYouTubeIframeAPIReady = () => {
+          if (previousCallback) previousCallback();
+          resolve();
+        };
+
+        if (!document.querySelector(
+          'script[src="https://www.youtube.com/iframe_api"]'
+        )) {
+
+          const script = document.createElement("script");
+
+          script.src = "https://www.youtube.com/iframe_api";
+
+          document.head.appendChild(script);
+        }
+
+      });
+    }
+
+
+    // ================================
+    // SPELA TRAILER
+    // ================================
+
+    async function playTrailer() {
+
+      if (!currentMovie || plays >= MAX_PLAYS) return;
+
+      plays++;
+
+      $("videoMessage").textContent = "Laddar trailer...";
+      $("videoButton").style.display = "none";
+
+      $("videoCover").classList.remove("hidden");
+
+      await loadYouTubeAPI();
+
+      if (ytPlayer) {
+        ytPlayer.destroy();
+        ytPlayer = null;
+      }
+
+      $("videoFrame").innerHTML =
+        '<div id="youtube-player"></div>';
+
+      ytPlayer = new YT.Player("youtube-player", {
+
+        host: "https://www.youtube-nocookie.com",
+
+        width: "100%",
+        height: "100%",
+
+        videoId: currentMovie.youtubeId,
+
+        playerVars: {
+
+          start: currentMovie.start,
+          end: currentMovie.end,
+          autoplay: 1,
+          controls: 1,
+          rel: 0,
+          modestbranding: 1,
+          fs: 0,
+          playsinline: 1
+
+        },
+
+        events: {
+
+          onReady: event => {
+
+            event.target.seekTo(currentMovie.start, true);
+            event.target.playVideo();
+
+          },
+
+          onStateChange: event => {
+
+            if (event.data === YT.PlayerState.PLAYING) {
+              $("videoCover").classList.add("hidden");
+            }
+
+            if (event.data === YT.PlayerState.ENDED) {
+              showEndScreen();
+            }
+
+          },
+
+          onError: event => {
+
+            console.error("YouTube-fel:", event.data);
+
+            $("videoCover").classList.remove("hidden");
+
+            $("videoMessage").textContent =
+              "Videon kunde inte spelas";
+
+            $("videoButton").textContent = "FÖRSÖK IGEN";
+            $("videoButton").style.display = "block";
+
+            plays--;
+
+            $("videoButton").onclick = playTrailer;
+
+          }
+
+        }
+
+      });
+
+    }
+
+
+    // ================================
+    // SLUTSKÄRM
+    // ================================
+
+    function showEndScreen() {
+
+      $("videoCover").classList.remove("hidden");
+
+      $("videoMessage").textContent = "Trailern är slut";
+
+      $("videoButton").style.display = "block";
+
+      if (plays < MAX_PLAYS) {
+
+        $("videoButton").textContent = "↻ SPELA REPRIS";
+        $("videoButton").onclick = playTrailer;
+
+      } else {
+
+        $("videoButton").textContent = "SKANNA NÄSTA KORT";
+        $("videoButton").onclick = returnToScanner;
+
+      }
+
+    }
+
+
+    // ================================
+    // QR-SKANNER
+    // ================================
+
+    async function openScanner() {
+
+      showScreen("scannerScreen");
+
+      $("scannerStatus").textContent = "Startar kameran...";
+
+      try {
+
+        if (scanner) {
+          await scanner.stop();
+          scanner = null;
+        }
+
+        $("reader").innerHTML = "";
+
+        scanner = new Html5Qrcode("reader");
+
+        await scanner.start(
+          { facingMode: "environment" },
+          { fps: 10, qrbox: 230 },
+
+          async decodedText => {
+
+            await scanner.stop();
+            scanner = null;
+
+            const id = extractCardId(decodedText);
+
+            await selectCard(id);
+
+          }
+        );
+
+        $("scannerStatus").textContent = "Kameran är redo";
+
+      } catch (error) {
+
+        console.error(error);
+
+        $("scannerStatus").textContent =
+          "Kunde inte starta kameran. Kontrollera behörigheten.";
+
+      }
+
+    }
+
+
+    function extractCardId(value) {
+
+      try {
+
+        const url = new URL(value);
+
+        return url.searchParams.get("card") ||
+          url.pathname.split("/").filter(Boolean).pop();
+
+      } catch {
+
+        return value.trim();
+
+      }
+
+    }
+
+
+    // ================================
+    // NÄSTA KORT
+    // ================================
+
+    async function returnToScanner() {
+
+      if (ytPlayer) {
+        ytPlayer.destroy();
+        ytPlayer = null;
+      }
+
+      $("videoFrame").innerHTML = "";
+
+      currentMovie = null;
+      plays = 0;
+
+      await openScanner();
+
+    }
+
+
+    // ================================
+    // KNAPPAR
+    // ================================
+
+    $("scanButton").addEventListener("click", openScanner);
+
+    $("homeButton").addEventListener("click", async () => {
+
+      if (scanner) {
+        await scanner.stop();
+        scanner = null;
+      }
+
+      showScreen("homeScreen");
+
+    });
+
+
+    // ================================
+    // PWA
+    // ================================
+
+    if ("serviceWorker" in navigator) {
+
+      navigator.serviceWorker.register("./sw.js")
+        .catch(console.error);
+
+    }
+
+
+    // STARTA
+    initializeApp();
+
+    2. Viktig ändring i index.html
+
+    Ta bort den här raden om du har den kvar:
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+
+    Den nya JavaScript-koden laddar YouTube API själv. Det undviker ett laddningsproblem där API:et kan hinna starta innan appen har registrerat sin callback.
+    3. Kontrollera movies.json
+
+    Din testpost ska se ut så här:
+    json
+
+    {
+      "cards": [
+        {
+          "id": "a8Kp92Lm",
+          "youtubeId": "5wUzpKCAD6k",
+          "start": 80,
+          "end": 90,
+          "active": true
+        }
+      ]
+    }
+
+    4. Uppdatera service workern
+
+    För att undvika att mobilen använder en gammal version, ändra cacheversionen i sw.js:
+    javascript
+
+    const CACHE = "filmspelet-v2";
+
+    Ta även bort gamla cacheposter genom att aktivera den nya service workern. Testa därefter i en privat flik eller rensa webbplatsdata.
+    5. Testa på mobilen
+
+    Använd exakt denna adress:
+    Öppna testkortet på mobilen 
+
+    Viktigt: När sidan öppnas via mobilens kamera kan webbläsaren blockera automatisk videouppspelning. Därför ska den svarta spelaren visa en play-knapp som användaren trycker på.
+
+    Jag vill gärna kontrollera en sak till: När du skannar kortet och det inte fungerar, vad händer?
+
+        A. Det står fortfarande ”Kortet kunde inte hittas”.
+
+        B. Svart skärm visas, men play-knappen fungerar inte.
+
+        C. Play-knappen fungerar, men YouTube-videon laddas aldrig.
+
+        D. Det fungerar om du öppnar länken i Safari/Chrome manuellt, men inte via QR-skannern.
+
+    Det avgör vilken del vi ska felsöka härnäst.
+
+    Då fokuserar vi på kortidentifieringen. YouTube är inte problemet ännu – appen hittar inte kort-ID:t i JSON-filen.
+
+    Jag misstänker framför allt att mobilen hämtar en gammal version av movies.json, eller att kort-ID:t inte matchar exakt.
+    Gör detta test först
+
+    Öppna följande adress direkt på mobilen:
+    Öppna movies.json 
+
+    Kontrollera att den innehåller:
+    json
+
+    {
+      "cards": [
+        {
+          "id": "a8Kp92Lm",
+          "youtubeId": "5wUzpKCAD6k",
+          "start": 80,
+          "end": 90,
+          "active": true
+        }
+      ]
+    }
+
+    Lägg sedan in denna felsökning i app.js
+
+    Ersätt din selectCard() med denna tillfälliga version:
+    javascript
+
+
+    async function selectCard(id) {
+
+      console.log("1. Mottaget kort-ID:", id);
+
+      console.log("2. Antal kort i JSON:", cards.length);
+
+      console.log("3. Kort-ID:n i databasen:",
+        cards.map(card => card.id)
+      );
+
+      currentMovie = cards.find(card =>
+        String(card.id).trim().toLowerCase() ===
+        String(id).trim().toLowerCase()
+      );
+
+      console.log("4. Hittat kort:", currentMovie);
+
+      showScreen("playerScreen");
+
+      $("videoCover").classList.remove("hidden");
+
+      if (!currentMovie) {
+
+        $("videoMessage").textContent =
+          "Kortet kunde inte hittas: " + id;
+
+        $("videoButton").textContent = "TILLBAKA";
+        $("videoButton").style.display = "block";
+        $("videoButton").onclick = returnToScanner;
+
+        return;
+      }
+
+      plays = 0;
+
+      $("videoMessage").textContent = "Redo att spela";
+
+      $("videoButton").textContent = "▶ SPELA TRAILER";
+      $("videoButton").style.display = "block";
+      $("videoButton").onclick = playTrailer;
+    }
+
+    En fråga som hjälper mig hitta felet
+
+    När du öppnar movies.json på mobilen, ser du då kortet a8Kp92Lm i innehållet?
+
+    Det svaret avgör om problemet ligger i JSON-inläsningen eller i QR-kodens identifiering.
+
+    Bra! Då vet vi att JSON-filen är tillgänglig på mobilen och att kortet finns där.
+
+    Då misstänker jag att problemet ligger i hur app.js läser kort-ID:t från URL:en eller att cards inte har laddats innan sökningen görs.
+    Gör ett enkelt test
+
+    Lägg till följande precis efter await loadCards(); i initializeApp():
+    javascript
+
+    console.log("JSON laddad:", cards);
+    console.log("URL:", window.location.href);
+
+    const params = new URLSearchParams(location.search);
+    const cardId = params.get("card");
+
+    console.log("Kort-ID från URL:", cardId);
+    console.log(
+      "Matchning:",
+      cards.find(card => card.id === cardId)
+    );
+
+    Öppna sedan denna adress:
+
+    https://movietimeline.github.io/watch/?card=a8Kp92Lm 
+    Jag vill kontrollera en sak
+
+    När du skannar med mobilkameran, öppnas exakt denna adress?
+
+    https://movietimeline.github.io/watch/?card=a8Kp92Lm
+
+    Eller ändras adressen på något sätt?
+
+    Det är viktigt eftersom vi då kan avgöra om felet ligger i QR-koden eller i JavaScript-koden.
+
+    Då har vi kommit vidare! Kortidentifieringen fungerar alltså nu. Problemet ligger i YouTube-spelarens initiering.
+
+    Jag misstänker att YouTube API:et inte hinner bli färdigladdat, eller att spelaren inte får rätt signal att starta på mobilen.
+
+    Vi gör två ändringar.
+    1. Ersätt loadYouTubeAPI() i app.js
+    javascript
+
+
+    function loadYouTubeAPI() {
+
+      if (window.YT && window.YT.Player) {
+        return Promise.resolve();
+      }
+
+      return new Promise((resolve, reject) => {
+
+        const timeout = setTimeout(() => {
+          reject(new Error("YouTube API tog för lång tid"));
+        }, 15000);
+
+        const previousCallback =
+          window.onYouTubeIframeAPIReady;
+
+        window.onYouTubeIframeAPIReady = () => {
+
+          clearTimeout(timeout);
+
+          if (previousCallback) previousCallback();
+
+          resolve();
+
+        };
+
+        if (!document.querySelector(
+          'script[src="https://www.youtube.com/iframe_api"]'
+        )) {
+
+          const script = document.createElement("script");
+
+          script.src = "https://www.youtube.com/iframe_api";
+
+          script.onerror = () => {
+            clearTimeout(timeout);
+            reject(new Error("YouTube API kunde inte laddas"));
+          };
+
+          document.head.appendChild(script);
+
+        }
+
+      });
+    }
+
+    2. Ersätt playTrailer()
+
+    Den här versionen visar också eventuella YouTube-fel i stället för att fastna på laddningsskärmen.
+    javascript
+
+
+    async function playTrailer() {
+
+      if (!currentMovie || plays >= MAX_PLAYS) return;
+
+      plays++;
+
+      $("videoMessage").textContent = "Laddar trailer...";
+      $("videoButton").style.display = "none";
+      $("videoCover").classList.remove("hidden");
+
+      try {
+
+        await loadYouTubeAPI();
+
+        if (ytPlayer) {
+          ytPlayer.destroy();
+          ytPlayer = null;
+        }
+
+        $("videoFrame").innerHTML =
+          '<div id="youtube-player"></div>';
+
+        ytPlayer = new YT.Player("youtube-player", {
+
+          host: "https://www.youtube-nocookie.com",
+
+          width: "100%",
+          height: "100%",
+
+          videoId: currentMovie.youtubeId,
+
+          playerVars: {
+            start: currentMovie.start,
+            end: currentMovie.end,
+            autoplay: 1,
+            controls: 1,
+            rel: 0,
+            fs: 0,
+            playsinline: 1
+          },
+
+          events: {
+
+            onReady: event => {
+
+              event.target.seekTo(currentMovie.start, true);
+              event.target.playVideo();
+
+            },
+
+            onStateChange: event => {
+
+              if (event.data === YT.PlayerState.PLAYING) {
+                $("videoCover").classList.add("hidden");
+              }
+
+              if (event.data === YT.PlayerState.ENDED) {
+                showEndScreen();
+              }
+
+            },
+
+            onError: event => {
+
+              console.error("YouTube-felkod:", event.data);
+
+              $("videoMessage").textContent =
+                "YouTube-fel: " + event.data;
+
+              $("videoButton").textContent = "FÖRSÖK IGEN";
+              $("videoButton").style.display = "block";
+
+              plays--;
+
+              $("videoButton").onclick = playTrailer;
+
+            }
+
+          }
+
+        });
+
+      } catch (error) {
+
+        console.error(error);
+
+        $("videoMessage").textContent =
+          "Kunde inte ansluta till YouTube";
+
+        $("videoButton").textContent = "FÖRSÖK IGEN";
+        $("videoButton").style.display = "block";
+
+        plays--;
+
+        $("videoButton").onclick = playTrailer;
+
+      }
+
+    }
+
+    3. Testa igen
+
+    Publicera ändringarna på GitHub och öppna sidan på mobilen på nytt.
+
+    Testadress
+    Testa filmkortet 
+    Jag vill veta vad som händer efter ändringen
+
+    Om det fortfarande inte fungerar, får du nu förhoppningsvis en felkod.
+
+    De vanligaste är:
+
+        2 – Ogiltigt video-ID.
+
+        5 – Problem med HTML5-spelaren.
+
+        100 – Videon finns inte eller är privat.
+
+        101 eller 150 – Videon tillåter inte inbäddning.
+
+    Skicka gärna felkoden du får. Då kan vi felsöka exakt varför trailern inte startar.
+
+    Här är en komplett ersättning för app.js. Den innehåller:
+
+        QR-skanning direkt i appen.
+
+        Hämtning av filmer från movies.json.
+
+        YouTube Nocookie.
+
+        Start- och sluttid för trailern.
+
+        Högst två uppspelningar per kort.
+
+        Repris och skanna nästa kort.
+
+        Felhantering för YouTube.
+
+        Stöd för mobil och dator.
+    javascript
+
+
+    "use strict";
+
+    // =====================================
+    // FILMSPELET – APP.JS
+    // =====================================
+
+    const MAX_PLAYS = 2;
+
+    let cards = [];
+    let currentMovie = null;
+    let scanner = null;
+    let ytPlayer = null;
+    let plays = 0;
+    let playerReady = false;
+    let playerTimeout = null;
+
+    const $ = id => document.getElementById(id);
+
+
+    // =====================================
+    // SKÄRMHANTERING
+    // =====================================
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+      });
+
+      $(id).classList.add("active");
+    }
+
+
+    // =====================================
+    // LADDA FILMKORT FRÅN JSON
+    // =====================================
+
+    async function loadCards() {
+
+      const url = new URL("./movies.json", location.href);
+
+      url.searchParams.set("_", Date.now());
+
+      const response = await fetch(url, {
+        cache: "no-store"
+      });
+
+      if (!response.ok) {
+        throw new Error(
+          "Kunde inte läsa movies.json: " + response.status
+        );
+      }
+
+      const data = await response.json();
+
+      if (!Array.isArray(data.cards)) {
+        throw new Error("Felaktigt format i movies.json");
+      }
+
+      cards = data.cards;
+
+      console.log("Filmkort laddade:", cards.length);
+    }
+
+
+    // =====================================
+    // STARTA APPEN
+    // =====================================
+
+    async function initializeApp() {
+
+      try {
+
+        await loadCards();
+
+        const params = new URLSearchParams(location.search);
+        const cardId = params.get("card");
+
+        if (cardId) {
+          await selectCard(cardId);
+        } else {
+          showScreen("homeScreen");
+        }
+
+      } catch (error) {
+
+        console.error("Initieringsfel:", error);
+
+        showScreen("homeScreen");
+
+        alert(
+          "Kunde inte ladda filmkorten. Kontrollera internetanslutningen."
+        );
+
+      }
+
+    }
+
+
+    // =====================================
+    // HITTA FILMKORT
+    // =====================================
+
+    async function selectCard(id) {
+
+      const cleanId = String(id).trim();
+
+      console.log("Söker efter kort:", cleanId);
+
+      currentMovie = cards.find(card =>
+        String(card.id).trim() === cleanId &&
+        card.active !== false
+      );
+
+      showScreen("playerScreen");
+
+      plays = 0;
+
+      $("videoCover").classList.remove("hidden");
+
+      if (!currentMovie) {
+
+        $("videoMessage").textContent =
+          "Kortet kunde inte hittas";
+
+        $("videoButton").textContent = "SKANNA IGEN";
+        $("videoButton").style.display = "block";
+        $("videoButton").onclick = returnToScanner;
+
+        console.error("Kort saknas:", cleanId);
+
+        return;
+      }
+
+      $("videoMessage").textContent = "Redo att spela";
+
+      $("videoButton").textContent = "▶ SPELA TRAILER";
+      $("videoButton").style.display = "block";
+      $("videoButton").onclick = playTrailer;
+
+    }
+
+
+    // =====================================
+    // LADDA YOUTUBE API
+    // =====================================
+
+    let youtubeApiPromise = null;
+
+    function loadYouTubeAPI() {
+
+      if (window.YT && window.YT.Player) {
+        return Promise.resolve();
+      }
+
+      if (youtubeApiPromise) {
+        return youtubeApiPromise;
+      }
+
+      youtubeApiPromise = new Promise((resolve, reject) => {
+
+        const timeout = setTimeout(() => {
+          youtubeApiPromise = null;
+          reject(new Error("YouTube API tog för lång tid"));
+        }, 20000);
+
+        const previousCallback =
+          window.onYouTubeIframeAPIReady;
+
+        window.onYouTubeIframeAPIReady = () => {
+
+          clearTimeout(timeout);
+
+          if (previousCallback) {
+            previousCallback();
+          }
+
+          resolve();
+
+        };
+
+        let script = document.querySelector(
+          'script[src="https://www.youtube.com/iframe_api"]'
+        );
+
+        if (!script) {
+
+          script = document.createElement("script");
+
+          script.src = "https://www.youtube.com/iframe_api";
+
+          script.onerror = () => {
+
+            clearTimeout(timeout);
+            youtubeApiPromise = null;
+
+            reject(new Error("YouTube API kunde inte laddas"));
+
+          };
+
+          document.head.appendChild(script);
+
+        }
+
+      });
+
+      return youtubeApiPromise;
+
+    }
+
+
+    // =====================================
+    // SPELA TRAILER
+    // =====================================
+
+    async function playTrailer() {
+
+      if (!currentMovie || plays >= MAX_PLAYS) return;
+
+      if (playerTimeout) {
+        clearTimeout(playerTimeout);
+      }
+
+      plays++;
+
+      playerReady = false;
+
+      $("videoCover").classList.remove("hidden");
+
+      $("videoMessage").textContent = "Laddar trailer...";
+
+      $("videoButton").style.display = "none";
+
+      try {
+
+        await loadYouTubeAPI();
+
+        if (ytPlayer) {
+
+          ytPlayer.destroy();
+          ytPlayer = null;
+
+        }
+
+        $("videoFrame").innerHTML =
+          '<div id="youtube-player"></div>';
+
+        ytPlayer = new YT.Player("youtube-player", {
+
+          host: "https://www.youtube-nocookie.com",
+
+          width: "100%",
+          height: "100%",
+
+          videoId: currentMovie.youtubeId,
+
+          playerVars: {
+
+            start: Number(currentMovie.start) || 0,
+            end: Number(currentMovie.end) || undefined,
+
+            autoplay: 1,
+            controls: 1,
+            rel: 0,
+            fs: 0,
+            playsinline: 1,
+            enablejsapi: 1
+
+          },
+
+          events: {
+
+            onReady: event => {
+
+              playerReady = true;
+
+              event.target.seekTo(
+                Number(currentMovie.start) || 0,
+                true
+              );
+
+              event.target.playVideo();
+
+              playerTimeout = setTimeout(() => {
+
+                if (
+                  ytPlayer &&
+                  ytPlayer.getPlayerState() !== YT.PlayerState.PLAYING
+                ) {
+
+                  showPlayerError(
+                    "Videon kunde inte starta. Tryck för att försöka igen."
+                  );
+
+                }
+
+              }, 12000);
+
+            },
+
+            onStateChange: event => {
+
+              if (event.data === YT.PlayerState.PLAYING) {
+
+                clearTimeout(playerTimeout);
+
+                $("videoCover").classList.add("hidden");
+
+              }
+
+              if (event.data === YT.PlayerState.ENDED) {
+
+                showEndScreen();
+
+              }
+
+            },
+
+            onError: event => {
+
+              console.error("YouTube-felkod:", event.data);
+
+              const messages = {
+
+                2: "Ogiltigt video-ID.",
+                5: "HTML5-spelaren kunde inte spela videon.",
+                100: "Videon finns inte eller är privat.",
+                101: "Videon tillåter inte inbäddning.",
+                150: "Videon tillåter inte inbäddning."
+
+              };
+
+              showPlayerError(
+                messages[event.data] ||
+                "Ett okänt YouTube-fel inträffade."
+              );
+
+            }
+
+          }
+
+        });
+
+      } catch (error) {
+
+        console.error("Spelarfel:", error);
+
+        plays--;
+
+        showPlayerError(
+          "Kunde inte ansluta till YouTube. Kontrollera internetanslutningen."
+        );
+
+      }
+
+    }
+
+
+    // =====================================
+    // VISA SPELARFEL
+    // =====================================
+
+    function showPlayerError(message) {
+
+      if (playerTimeout) {
+        clearTimeout(playerTimeout);
+      }
+
+      $("videoCover").classList.remove("hidden");
+
+      $("videoMessage").textContent = message;
+
+      $("videoButton").textContent = "FÖRSÖK IGEN";
+
+      $("videoButton").style.display = "block";
+
+      $("videoButton").onclick = () => {
+
+        playTrailer();
+
+      };
+
+    }
+
+
+    // =====================================
+    // SLUTSKÄRM OCH REPRIS
+    // =====================================
+
+    function showEndScreen() {
+
+      $("videoCover").classList.remove("hidden");
+
+      $("videoMessage").textContent = "Trailern är slut";
+
+      $("videoButton").style.display = "block";
+
+      if (plays < MAX_PLAYS) {
+
+        $("videoButton").textContent = "↻ SPELA REPRIS";
+
+        $("videoButton").onclick = playTrailer;
+
+      } else {
+
+        $("videoButton").textContent = "SKANNA NÄSTA KORT";
+
+        $("videoButton").onclick = returnToScanner;
+
+      }
+
+    }
+
+
+    // =====================================
+    // QR-SKANNER
+    // =====================================
+
+    function extractCardId(value) {
+
+      try {
+
+        const url = new URL(value);
+
+        return (
+          url.searchParams.get("card") ||
+          url.pathname.split("/").filter(Boolean).pop()
+        );
+
+      } catch {
+
+        return value.trim();
+
+      }
+
+    }
+
+
+    async function openScanner() {
+
+      showScreen("scannerScreen");
+
+      $("scannerStatus").textContent = "Startar kameran...";
+
+      try {
+
+        if (scanner) {
+
+          await scanner.stop();
+          scanner = null;
+
+        }
+
+        $("reader").innerHTML = "";
+
+        scanner = new Html5Qrcode("reader");
+
+        await scanner.start(
+
+          { facingMode: "environment" },
+
+          {
+            fps: 10,
+            qrbox: {
+              width: 230,
+              height: 230
+            }
+          },
+
+          async decodedText => {
+
+            await scanner.stop();
+
+            scanner = null;
+
+            const cardId = extractCardId(decodedText);
+
+            await selectCard(cardId);
+
+          }
+
+        );
+
+        $("scannerStatus").textContent = "Kameran är redo";
+
+      } catch (error) {
+
+        console.error("Kamerafel:", error);
+
+        $("scannerStatus").textContent =
+          "Kunde inte starta kameran. Kontrollera kamerabehörigheten.";
+
+      }
+
+    }
+
+
+    // =====================================
+    // NÄSTA KORT
+    // =====================================
+
+    async function returnToScanner() {
+
+      if (playerTimeout) {
+        clearTimeout(playerTimeout);
+      }
+
+      if (ytPlayer) {
+
+        ytPlayer.destroy();
+        ytPlayer = null;
+
+      }
+
+      playerReady = false;
+
+      $("videoFrame").innerHTML = "";
+
+      currentMovie = null;
+      plays = 0;
+
+      await openScanner();
+
+    }
+
+
+    // =====================================
+    // KNAPPAR
+    // =====================================
+
+    $("scanButton").addEventListener(
+      "click",
+      openScanner
+    );
+
+    $("homeButton").addEventListener(
+      "click",
+      async () => {
+
+        if (scanner) {
+
+          await scanner.stop();
+          scanner = null;
+
+        }
+
+        showScreen("homeScreen");
+
+      }
+    );
+
+
+    // =====================================
+    // SERVICE WORKER
+    // =====================================
+
+    if ("serviceWorker" in navigator) {
+
+      navigator.serviceWorker.register("./sw.js")
+        .catch(error => console.error("PWA-fel:", error));
+
+    }
+
+
+    // =====================================
+    // START
+    // =====================================
+
+    initializeApp();
+
+    Viktigt innan du testar
+
+        Ersätt hela din gamla app.js.
+
+        Kontrollera att index.html fortfarande har elementen med ID videoCover, videoMessage, videoButton, videoFrame, reader, scannerStatus, homeScreen, scannerScreen och playerScreen.
+
+        Ta bort den gamla YouTube API-script-taggen från HTML-filen eftersom JavaScript laddar den själv.
+
+        Publicera ändringen på GitHub.
+
+        Uppdatera sidan på mobilen.
+
+    Obs: På vissa mobiler kan YouTube kräva en ny användartryckning för att starta uppspelningen. Den här versionen visar då ett fel i stället för att lämna spelaren hängande på laddning. YouTube kan också blockera enskilda trailers från inbäddning.
+
+    Då tror jag att vi behöver ändra själva sättet YouTube-spelaren skapas på. Problemet verkar vara att spelaren aldrig blir färdiginitierad, vilket gör att den svarta laddningsskärmen ligger kvar.
+
+    Jag vill testa en stabilare lösning: skapa YouTube-iframe direkt i HTML med youtube-nocookie.com i stället för att använda YouTubes JavaScript API för att skapa spelaren.
+
+    Det innebär också att vi får tydligare kontroll över när videon visas.
+    Ersätt app.js med denna version
+    javascript
+
+
+    "use strict";
+
+    const MAX_PLAYS = 2;
+
+    let cards = [];
+    let currentMovie = null;
+    let scanner = null;
+    let plays = 0;
+    let playerTimer = null;
+
+    const $ = id => document.getElementById(id);
+
+
+    // =====================================
+    // SKÄRMAR
+    // =====================================
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => {
+        s.classList.remove("active");
+      });
+
+      $(id).classList.add("active");
+    }
+
+
+    // =====================================
+    // LADDA JSON
+    // =====================================
+
+    async function loadCards() {
+
+      const response = await fetch("./movies.json?t=" + Date.now(), {
+        cache: "no-store"
+      });
+
+      if (!response.ok) {
+        throw new Error("JSON kunde inte laddas");
+      }
+
+      const data = await response.json();
+
+      cards = data.cards;
+    }
+
+
+    // =====================================
+    // START
+    // =====================================
+
+    async function initializeApp() {
+
+      try {
+
+        await loadCards();
+
+        const params = new URLSearchParams(location.search);
+        const cardId = params.get("card");
+
+        if (cardId) {
+          selectCard(cardId);
+        } else {
+          showScreen("homeScreen");
+        }
+
+      } catch (error) {
+
+        console.error(error);
+
+        showScreen("homeScreen");
+
+        alert("Kunde inte ladda filmkorten.");
+
+      }
+
+    }
+
+
+    // =====================================
+    // VÄLJ KORT
+    // =====================================
+
+    function selectCard(id) {
+
+      currentMovie = cards.find(card =>
+        String(card.id).trim() === String(id).trim() &&
+        card.active !== false
+      );
+
+      plays = 0;
+
+      showScreen("playerScreen");
+
+      $("videoCover").classList.remove("hidden");
+
+      if (!currentMovie) {
+
+        $("videoMessage").textContent = "Kortet kunde inte hittas";
+
+        $("videoButton").textContent = "SKANNA IGEN";
+        $("videoButton").style.display = "block";
+        $("videoButton").onclick = returnToScanner;
+
+        return;
+      }
+
+      $("videoMessage").textContent = "Redo att spela";
+
+      $("videoButton").textContent = "▶ SPELA TRAILER";
+      $("videoButton").style.display = "block";
+      $("videoButton").onclick = playTrailer;
+
+    }
+
+
+    // =====================================
+    // SPELA TRAILER
+    // =====================================
+
+    function playTrailer() {
+
+      if (!currentMovie || plays >= MAX_PLAYS) return;
+
+      plays++;
+
+      if (playerTimer) {
+        clearInterval(playerTimer);
+      }
+
+      $("videoCover").classList.add("hidden");
+
+      const start = Number(currentMovie.start) || 0;
+      const end = Number(currentMovie.end) || start + 10;
+
+      const videoId = encodeURIComponent(currentMovie.youtubeId);
+
+      const url =
+        "https://www.youtube-nocookie.com/embed/" +
+        videoId +
+        "?autoplay=1" +
+        "&controls=0" +
+        "&rel=0" +
+        "&modestbranding=1" +
+        "&playsinline=1" +
+        "&fs=0" +
+        "&start=" + start +
+        "&enablejsapi=1" +
+        "&origin=" + encodeURIComponent(location.origin);
+
+      $("videoFrame").innerHTML = "";
+
+      const iframe = document.createElement("iframe");
+
+      iframe.src = url;
+      iframe.allow = "autoplay; encrypted-media; picture-in-picture";
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      iframe.title = "Filmtrailer";
+
+      iframe.style.width = "100%";
+      iframe.style.height = "100%";
+      iframe.style.border = "0";
+
+      $("videoFrame").appendChild(iframe);
+
+      $("videoMessage").textContent = "Laddar trailer...";
+
+      // Reservlösning: visa spelaren även om uppspelningen inte startar.
+      $("videoCover").classList.remove("hidden");
+
+      $("videoButton").textContent = "ÖPPNA SPELAREN";
+      $("videoButton").style.display = "block";
+      $("videoButton").onclick = () => {
+        $("videoCover").classList.add("hidden");
+      };
+
+      // Visa videospelaren efter kort laddning.
+      setTimeout(() => {
+        $("videoCover").classList.add("hidden");
+      }, 1800);
+
+      // Begränsa uppspelningstiden.
+      playerTimer = setTimeout(() => {
+        showEndScreen();
+      }, (end - start) * 1000 + 1500);
+
+    }
+
+
+    // =====================================
+    // SLUTSKÄRM
+    // =====================================
+
+    function showEndScreen() {
+
+      if (playerTimer) {
+        clearInterval(playerTimer);
+        clearTimeout(playerTimer);
+      }
+
+      $("videoFrame").innerHTML = "";
+
+      $("videoCover").classList.remove("hidden");
+
+      $("videoMessage").textContent = "Trailern är slut";
+
+      $("videoButton").style.display = "block";
+
+      if (plays < MAX_PLAYS) {
+
+        $("videoButton").textContent = "↻ SPELA REPRIS";
+        $("videoButton").onclick = playTrailer;
+
+      } else {
+
+        $("videoButton").textContent = "SKANNA NÄSTA KORT";
+        $("videoButton").onclick = returnToScanner;
+
+      }
+
+    }
+
+
+    // =====================================
+    // QR-SKANNER
+    // =====================================
+
+    function extractCardId(value) {
+
+      try {
+
+        const url = new URL(value);
+
+        return url.searchParams.get("card") ||
+          url.pathname.split("/").filter(Boolean).pop();
+
+      } catch {
+
+        return value.trim();
+
+      }
+
+    }
+
+
+    async function openScanner() {
+
+      showScreen("scannerScreen");
+
+      $("scannerStatus").textContent = "Startar kameran...";
+
+      try {
+
+        if (scanner) {
+          await scanner.stop();
+          scanner = null;
+        }
+
+        $("reader").innerHTML = "";
+
+        scanner = new Html5Qrcode("reader");
+
+        await scanner.start(
+          { facingMode: "environment" },
+          { fps: 10, qrbox: 230 },
+
+          async decodedText => {
+
+            await scanner.stop();
+            scanner = null;
+
+            selectCard(extractCardId(decodedText));
+
+          }
+        );
+
+        $("scannerStatus").textContent = "Kameran är redo";
+
+      } catch (error) {
+
+        console.error(error);
+
+        $("scannerStatus").textContent =
+          "Kunde inte starta kameran.";
+
+      }
+
+    }
+
+
+    // =====================================
+    // NÄSTA KORT
+    // =====================================
+
+    async function returnToScanner() {
+
+      if (playerTimer) {
+        clearTimeout(playerTimer);
+        clearInterval(playerTimer);
+      }
+
+      $("videoFrame").innerHTML = "";
+
+      currentMovie = null;
+      plays = 0;
+
+      await openScanner();
+
+    }
+
+
+    // =====================================
+    // KNAPPAR
+    // =====================================
+
+    $("scanButton").addEventListener("click", openScanner);
+
+    $("homeButton").addEventListener("click", async () => {
+
+      if (scanner) {
+        await scanner.stop();
+        scanner = null;
+      }
+
+      showScreen("homeScreen");
+
+    });
+
+
+    // =====================================
+    // PWA
+    // =====================================
+
+    if ("serviceWorker" in navigator) {
+
+      navigator.serviceWorker.register("./sw.js")
+        .catch(console.error);
+
+    }
+
+
+    // =====================================
+    // STARTA
+    // =====================================
+
+    initializeApp();
+
+    En viktig sak
+
+    Den här versionen använder en vanlig iframe, men tidsbegränsningen är en reservtimer och inte en exakt kontroll av YouTubes uppspelning. För exakt start, stopp och repris behöver vi återgå till YouTube IFrame API när grundproblemet är löst.
+
+    Testa nu på mobilen och berätta om du ser själva YouTube-spelaren eller fortfarande bara en svart skärm.
+
+    Bra, nu har vi kommit närmare grundproblemet. Vi vet att kortet hittas och att spelaren försöker ladda, men att YouTube inte kommer igång.
+
+    Jag misstänker framför allt något av följande:
+
+        YouTube-videon tillåter inte inbäddning.
+
+        Mobilens webbläsare blockerar uppspelningen.
+
+        YouTube-spelaren får problem med youtube-nocookie.com eller iframe-inställningarna.
+    Jag vill göra ett avgörande test
+
+    Innan vi ändrar mer kod vill jag kontrollera om just videon går att bädda in.
+
+    Öppna den här länken direkt på mobilen:
+
+    Test av YouTube Nocookie
+
+    Samma video som används i ditt testkort.
+
+    Om videon fungerar där vet vi att problemet ligger i vår webbapp, inte i själva videon.
+    En fråga
+
+    Vad händer när du öppnar testlänken?
+
+        A: Videon visas och går att spela.
+
+        B: Svart skärm eller felmeddelande.
+
+        C: YouTube visar att videon inte är tillgänglig.
+
+    Det här testet är viktigt eftersom jag inte vill fortsätta ändra din kod på måfå.
+
+    länken fungerar ej på datorn
+
+    Då har vi en viktig ledtråd. Det kan vara så att just videon 5wUzpKCAD6k inte tillåter inbäddning, eller att videon inte längre är tillgänglig.
+
+    Vi behöver skilja på om problemet gäller videon eller vår spelare.
+    Testa den här alternativa videon
+
+    Öppna YouTubes officiella inbäddningstest:
+    Testa YouTube-inbäddning 
+
+        Om den fungerar är vår ursprungliga video sannolikt problemet.
+
+        Om den inte fungerar heller behöver vi undersöka webbläsaren eller inbäddningen.
+    En sak jag vill att du testar
+
+    Kan du öppna originalvideon direkt på YouTube?
+    Öppna originalvideon på YouTube 
+
+    Om den fungerar där men inte i inbäddad form är det mycket möjligt att uppladdaren har begränsat inbäddning.
+
+    Berätta om originalvideon fungerar på YouTube. Då vet vi vilket spår vi ska följa.
+
+    orginalet funkar, inbäddningstestet gör inte det
+
+    Då har vi hittat en viktig ledtråd! Originalvideon fungerar, men YouTubes inbäddade spelare fungerar inte ens med en annan video.
+
+    Det betyder att vi bör felsöka själva inbäddningsmiljön innan vi ändrar mer i Filmspelet.
+    Två saker jag misstänker
+
+        Webbläsarens skydd: Någon inställning eller innehållsblockerare stoppar YouTube-iframe.
+
+        PWA eller GitHub Pages: Något i sidans konfiguration, exempelvis service worker eller iframe-policy, hindrar spelaren.
+    Ett avgörande test
+
+    Skapa en tillfällig fil som heter test.html i samma GitHub-repository.
+
+
+    <!DOCTYPE html>
+    <html lang="sv">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YouTube-test</title>
+    <style>
+    body {
+      margin: 0;
+      background: black;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+    }
+    iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+    }
+    </style>
+    </head>
+    <body>
+
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/M7lc1UVf-VE"
+      title="YouTube-test"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+
+    </body>
+    </html>
+
+    Publicera och öppna:
+
+    https://movietimeline.github.io/watch/test.html
+
+    Det här testet använder ingen JavaScript, ingen QR-skanner och ingen PWA-logik.
+
+    Berätta vad du ser:
+
+        A. Videon visas.
+
+        B. Svart ruta.
+
+        C. Felmeddelande från YouTube.
+
+        D. Videon visas men går inte att spela.
+
+    Då kan vi isolera problemet och slippa fortsätta ändra fungerande delar av appen.
